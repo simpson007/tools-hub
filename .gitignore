@@ -1,0 +1,42 @@
+# 依赖文件夹
+node_modules/
+jspm_packages/
+web_modules/
+
+# 打包输出文件夹
+dist/
+tmp/
+out/
+build/
+
+# 本地开发环境变量文件
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.local
+
+# 日志与调试文件
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+*.log
+
+# 编辑器与 IDE 配置文件
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# 操作系统临时文件
+.DS_Store
+Thumbs.db
+
+# 项目开发文档 (应用户要求忽略)
+开发文档.md

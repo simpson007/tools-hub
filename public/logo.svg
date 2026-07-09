@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <!-- 爆炸阴影 (黑色) -->
+  <polygon points="53,8 61,28 81,18 73,38 93,41 75,55 85,75 64,71 65,93 51,78 35,91 38,71 18,73 31,55 11,41 31,37 23,18 43,28" fill="#000000" />
+  
+  <!-- 爆炸主体 (黄色) -->
+  <polygon points="50,5 58,25 78,15 70,35 90,38 72,52 82,72 61,68 62,90 48,75 32,88 35,68 15,70 28,52 8,38 28,34 20,15 40,25" fill="#FFD700" stroke="#000000" stroke-width="4" stroke-linejoin="miter" />
+  
+  <!-- 内部文字 CB! -->
+  <!-- 文字投影 -->
+  <text x="52" y="64" font-family="'Impact', 'Arial Black', sans-serif" font-size="34" font-weight="900" text-anchor="middle" fill="#000000">CB!</text>
+  <!-- 文字描边 -->
+  <text x="50" y="62" font-family="'Impact', 'Arial Black', sans-serif" font-size="34" font-weight="900" text-anchor="middle" fill="#E23636" stroke="#000000" stroke-width="3" stroke-linejoin="round">CB!</text>
+</svg>
