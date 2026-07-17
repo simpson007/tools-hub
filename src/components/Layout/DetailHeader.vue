@@ -10,7 +10,7 @@
       </router-link>
       
       <div class="flex items-center gap-2">
-        <span v-if="toolIcon" class="text-3xl">{{ toolIcon }}</span>
+        <img v-if="toolIcon" :src="toolIcon" alt="" width="48" height="48" class="w-12 h-12 object-contain flex-none" />
         <h1 class="text-2xl md:text-3xl font-black text-comic-ink tracking-wide comic-title-3d">
           {{ toolTitle }}
         </h1>
@@ -37,7 +37,7 @@ import ComicBurst from './ComicBurst.vue'
 const props = defineProps<{
   title?: string
   icon?: string
-  badge?: 'NEW' | 'HOT'
+  badge?: string
   category?: string
 }>()
 
@@ -53,7 +53,7 @@ const toolTitle = computed(() => {
 })
 
 const toolIcon = computed(() => {
-  return props.icon || toolInfo.value?.icon || ''
+  return toolInfo.value?.icon || props.icon || ''
 })
 
 const toolBadge = computed(() => {

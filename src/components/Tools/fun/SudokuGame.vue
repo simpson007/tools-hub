@@ -1,39 +1,135 @@
-<template>
-  <div class="space-y-6">
-    <!-- 详情头部 -->
-    <DetailHeader />
+<script setup lang="ts">
+import { ref, reactive, computed } from 'vue'
+import DetailHeader from '../../Layout/DetailHeader.vue'
+import ToolDetail from '../../Layout/ToolDetail.vue'
 
-    <!-- 工具主体框 (开发中静态占位) -->
-    <div class="comic-panel p-8 md:p-12 bg-white text-center space-y-6 relative overflow-hidden">
-      <!-- 装饰用网点底纹 -->
-      <div class="absolute inset-0 comic-dots-pattern opacity-5 pointer-events-none"></div>
-      
-      <div class="relative z-10">
-        <div class="text-6xl md:text-7xl select-none animate-bounce mb-4">🛠️</div>
-        <h2 class="text-2xl md:text-3xl font-black text-comic-ink tracking-wide">
-          【数独】开发中
-        </h2>
-        <p class="text-sm md:text-base font-bold text-comic-ink/60 max-w-md mx-auto leading-relaxed mt-2">
-          当前工具栏目已注册成功，页面骨架及视觉排版已就绪。主策划正在编写【数独】的本地业务计算逻辑，敬请期待！
-        </p>
-        <div class="pt-6">
-          <router-link to="/" class="comic-btn">
-            返回首页列表
-          </router-link>
-        </div>
+const N = 9
+const board = reactive<(number | null)[][]>(Array.from({ length: N }, () => Array(N).fill(null)))
+const solution = ref<number[][]>([])
+const given = reactive<boolean[][]>(Array.from({ length: N }, () => Array(N).fill(false)))
+const selected = ref<{ r: number; c: number } | null>(null)
+const difficulty = ref<'easy' | 'medium' | 'hard'>('easy')
+
+function shuffle<T>(a: T[]): T[] {
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[a[i], a[j]] = [a[j], a[i]]
+  }
+  return a
+}
+
+function canPlace(g: number[][], r: number, c: number, n: number): boolean {
+  for (let i = 0; i < N; i++) {
+    if (g[r][i] === n || g[i][c] === n) return false
+  }
+  const br = Math.floor(r / 3) * 3, bc = Math.floor(c / 3) * 3
+  for (let i = 0; i < 3; i++)
+    for (let j = 0; j < 3; j++)
+      if (g[br + i][bc + j] === n) return false
+  return true
+}
+
+function fill(g: number[][]): boolean {
+  for (let r = 0; r < N; r++)
+    for (let c = 0; c < N; c++)
+      if (g[r][c] === 0) {
+        for (const n of shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9])) {
+          if (canPlace(g, r, c, n)) {
+            g[r][c] = n
+            if (fill(g)) return true
+            g[r][c] = 0
+          }
+        }
+        return false
+      }
+  return true
+}
+
+function newGame() {
+  const g = Array.from({ length: N }, () => Array(N).fill(0))
+  fill(g)
+  solution.value = g.map(r => [...r])
+  const holes = { easy: 40, medium: 50, hard: 58 }[difficulty.value]
+  const cells = shuffle(Array.from({ length: 81 }, (_, i) => i))
+  const remove = new Set(cells.slice(0, holes))
+  for (let r = 0; r < N; r++)
+    for (let c = 0; c < N; c++) {
+      if (remove.has(r * N + c)) {
+        board[r][c] = null
+        given[r][c] = false
+      } else {
+        board[r][c] = g[r][c]
+        given[r][c] = true
+      }
+    }
+  selected.value = null
+}
+
+function pick(r: number, c: number) {
+  if (given[r][c]) return
+  selected.value = { r, c }
+}
+
+function input(n: number) {
+  if (!selected.value) return
+  const { r, c } = selected.value
+  if (given[r][c]) return
+  board[r][c] = n
+  if (isComplete()) setTimeout(() => alert('🎉 数独完成！'), 50)
+}
+
+function clearCell() {
+  if (!selected.value) return
+  const { r, c } = selected.value
+  if (!given[r][c]) board[r][c] = null
+}
+
+const isComplete = () => {
+  for (let r = 0; r < N; r++)
+    for (let c = 0; c < N; c++)
+      if (board[r][c] !== solution.value[r][c]) return false
+  return true
+}
+
+const boxClass = (r: number, c: number) =>
+  (c % 3 === 2 && c < 8 ? 'border-r-4 ' : '') + (r % 3 === 2 && r < 8 ? 'border-b-4 ' : '')
+
+newGame()
+</script>
+
+<template>
+  <div class="flex flex-col mt-3 flex-1">
+    <DetailHeader title="九宫格数独" icon="🔢" badge="游戏" category="娱乐游戏" />
+
+    <div class="comic-paper p-4 rounded-2xl flex flex-col items-center">
+      <div class="flex gap-2 mb-3">
+        <button class="comic-btn comic-btn-sm" :class="{ 'comic-btn-active': difficulty === 'easy' }" @click="difficulty = 'easy'; newGame()">简单</button>
+        <button class="comic-btn comic-btn-sm" :class="{ 'comic-btn-active': difficulty === 'medium' }" @click="difficulty = 'medium'; newGame()">中等</button>
+        <button class="comic-btn comic-btn-sm" :class="{ 'comic-btn-active': difficulty === 'hard' }" @click="difficulty = 'hard'; newGame()">困难</button>
+        <button class="comic-btn comic-btn-sm comic-btn-green" @click="newGame">🔄 新局</button>
       </div>
+
+      <div class="grid border-4 border-black" :style="{ gridTemplateColumns: `repeat(${N}, 40px)` }">
+        <template v-for="(row, r) in board" :key="r">
+          <div v-for="(v, c) in row" :key="c"
+            @click="pick(r, c)"
+            class="h-10 w-10 flex items-center justify-center border border-black/30 cursor-pointer font-black text-lg"
+            :class="[boxClass(r, c),
+              given[r][c] ? 'bg-gray-200' : 'bg-white',
+              selected && selected.r === r && selected.c === c ? 'bg-comic-yellow' : '']">
+            {{ v ?? '' }}
+          </div>
+        </template>
+      </div>
+
+      <div class="grid grid-cols-9 gap-1 mt-4">
+        <button v-for="n in 9" :key="n" class="comic-btn comic-btn-sm w-9 h-9 p-0" @click="input(n)">{{ n }}</button>
+      </div>
+      <button class="comic-btn comic-btn-sm comic-btn-red mt-3" @click="clearCell">⌫ 擦除</button>
     </div>
 
-    <!-- 详细说明 -->
-    <ToolDetail>
-      <p class="text-sm font-bold leading-relaxed">
-        数独提供不同难度的随机盘面，包含自动纠错检查、剩余数字统计、历史撤销等功能，考考你的逻辑思维能力。
-      </p>
+    <ToolDetail title="描述">
+      <p class="comic-text">标准 9×9 数独，回溯算法生成唯一完整解后挖空。点击格子再点数字填入，给定数字不可改。三档难度。</p>
     </ToolDetail>
   </div>
 </template>
-
-<script setup lang="ts">
-import DetailHeader from '../../Layout/DetailHeader.vue'
-import ToolDetail from '../../Layout/ToolDetail.vue'
-</script>

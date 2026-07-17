@@ -1,39 +1,61 @@
-<template>
-  <div class="space-y-6">
-    <!-- 详情头部 -->
-    <DetailHeader />
+<script setup lang="ts">
+import { ref } from 'vue'
+import jsQR from 'jsqr'
+import DetailHeader from '../../Layout/DetailHeader.vue'
+import ToolDetail from '../../Layout/ToolDetail.vue'
+import { copyText } from '../../../utils/clipboard'
 
-    <!-- 工具主体框 (开发中静态占位) -->
-    <div class="comic-panel p-8 md:p-12 bg-white text-center space-y-6 relative overflow-hidden">
-      <!-- 装饰用网点底纹 -->
-      <div class="absolute inset-0 comic-dots-pattern opacity-5 pointer-events-none"></div>
-      
-      <div class="relative z-10">
-        <div class="text-6xl md:text-7xl select-none animate-bounce mb-4">🛠️</div>
-        <h2 class="text-2xl md:text-3xl font-black text-comic-ink tracking-wide">
-          【二维码扫描】开发中
-        </h2>
-        <p class="text-sm md:text-base font-bold text-comic-ink/60 max-w-md mx-auto leading-relaxed mt-2">
-          当前工具栏目已注册成功，页面骨架及视觉排版已就绪。主策划正在编写【二维码扫描】的本地业务计算逻辑，敬请期待！
-        </p>
-        <div class="pt-6">
-          <router-link to="/" class="comic-btn">
-            返回首页列表
-          </router-link>
-        </div>
-      </div>
+const result = ref('')
+const error = ref('')
+const preview = ref('')
+
+function onPick(e: Event) {
+  const f = (e.target as HTMLInputElement).files?.[0]
+  if (!f) return
+  error.value = ''
+  result.value = ''
+  const reader = new FileReader()
+  reader.onload = () => {
+    const img = new Image()
+    img.onload = () => {
+      preview.value = img.src
+      const canvas = document.createElement('canvas')
+      canvas.width = img.width
+      canvas.height = img.height
+      const ctx = canvas.getContext('2d')!
+      ctx.drawImage(img, 0, 0)
+      const { data, width, height } = ctx.getImageData(0, 0, canvas.width, canvas.height)
+      const decoded = jsQR(data, width, height)
+      if (decoded) result.value = decoded.data
+      else error.value = '未能识别二维码，请换一张更清晰的图'
+    }
+    img.src = reader.result as string
+  }
+  reader.readAsDataURL(f)
+}
+
+async function copyRes() { if (result.value) await copyText(result.value) }
+</script>
+
+<template>
+  <div class="flex flex-col mt-3 flex-1">
+    <DetailHeader title="二维码扫描" icon="📷" badge="生活" category="生活实用" />
+
+    <div class="comic-paper p-4 rounded-2xl">
+      <label class="comic-label">上传二维码图片</label>
+      <input type="file" accept="image/*" class="comic-input" @change="onPick" />
+
+      <img v-if="preview" :src="preview" class="max-h-48 rounded border-2 border-black mx-auto block mt-3" />
+
+      <div v-if="error" class="comic-bubble comic-bubble-red mt-3">{{ error }}</div>
+
+      <label class="comic-label mt-3">识别结果</label>
+      <textarea :value="result" class="comic-input h-24 bg-yellow-50" readonly placeholder="识别到的内容会显示在这里" />
+      <button class="comic-btn comic-btn-sm mt-3 comic-btn-blue" v-if="result" @click="copyRes">📋 复制</button>
     </div>
 
-    <!-- 详细说明 -->
-    <ToolDetail>
-      <p class="text-sm font-bold leading-relaxed">
-        二维码扫描支持通过上传本地图片进行解码，或者请求你的摄像头权限，进行实时对焦扫描，解析结果可一键复制。
-      </p>
+    <ToolDetail title="描述">
+      <p class="comic-text">上传本地二维码图片解析内容（网址、文本、WiFi 等）。基于 jsQR 在浏览器本地解码，图片不会上传。</p>
     </ToolDetail>
   </div>
 </template>
-
-<script setup lang="ts">
-import DetailHeader from '../../Layout/DetailHeader.vue'
-import ToolDetail from '../../Layout/ToolDetail.vue'
-</script>

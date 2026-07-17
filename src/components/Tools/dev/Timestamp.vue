@@ -1,39 +1,134 @@
 <template>
   <div class="space-y-6">
-    <!-- 详情头部 -->
-    <DetailHeader />
+    <DetailHeader title="时间戳转换" icon="⏰" category="dev" />
 
-    <!-- 工具主体框 (开发中静态占位) -->
-    <div class="comic-panel p-8 md:p-12 bg-white text-center space-y-6 relative overflow-hidden">
-      <!-- 装饰用网点底纹 -->
+    <div class="comic-panel bg-white p-6 md:p-8 space-y-5 relative overflow-hidden">
       <div class="absolute inset-0 comic-dots-pattern opacity-5 pointer-events-none"></div>
-      
-      <div class="relative z-10">
-        <div class="text-6xl md:text-7xl select-none animate-bounce mb-4">🛠️</div>
-        <h2 class="text-2xl md:text-3xl font-black text-comic-ink tracking-wide">
-          【时间戳转换】开发中
-        </h2>
-        <p class="text-sm md:text-base font-bold text-comic-ink/60 max-w-md mx-auto leading-relaxed mt-2">
-          当前工具栏目已注册成功，页面骨架及视觉排版已就绪。主策划正在编写【时间戳转换】的本地业务计算逻辑，敬请期待！
-        </p>
-        <div class="pt-6">
-          <router-link to="/" class="comic-btn">
-            返回首页列表
-          </router-link>
+      <div class="relative z-10 space-y-5">
+        <!-- 当前时间实时显示 -->
+        <div class="comic-stat-box bg-comic-ink text-white text-center">
+          <div class="text-xs font-extrabold opacity-80 mb-1">当前时间（北京）</div>
+          <div class="text-xl md:text-2xl font-black">{{ nowText }}</div>
+          <div class="text-sm font-bold mt-1 opacity-90">秒级 {{ sec }} · 毫秒级 {{ ms }}</div>
+        </div>
+
+        <!-- 时间戳 → 日期 -->
+        <div class="border-3 border-comic-ink rounded-lg p-4 bg-comic-paper space-y-3">
+          <div class="font-black text-comic-ink text-lg">⏱ 时间戳 → 日期</div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input
+              v-model="tsInput"
+              @input="tsToDate"
+              class="comic-input flex-1 min-w-[200px] font-mono text-sm"
+              placeholder="输入 Unix 时间戳（秒或毫秒）"
+            />
+            <label class="flex items-center gap-1 font-bold text-comic-ink text-sm">
+              <input type="checkbox" v-model="tsIsMs" @change="tsToDate" /> 毫秒
+            </label>
+          </div>
+          <div class="font-bold text-comic-ink break-all">→ {{ tsResult || '—' }}</div>
+        </div>
+
+        <!-- 日期 → 时间戳 -->
+        <div class="border-3 border-comic-ink rounded-lg p-4 bg-comic-paper space-y-3">
+          <div class="font-black text-comic-ink text-lg">📅 日期 → 时间戳</div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input
+              v-model="dateInput"
+              @input="dateToTs"
+              type="datetime-local"
+              step="1"
+              class="comic-input flex-1 min-w-[200px] font-mono text-sm"
+            />
+            <button class="comic-btn comic-btn-blue comic-btn-sm" @click="useNow">当前时间</button>
+          </div>
+          <div class="font-bold text-comic-ink">秒级：<span class="font-mono break-all">{{ dateSec || '—' }}</span></div>
+          <div class="font-bold text-comic-ink">毫秒级：<span class="font-mono break-all">{{ dateMs || '—' }}</span></div>
         </div>
       </div>
     </div>
 
-    <!-- 详细说明 -->
     <ToolDetail>
       <p class="text-sm font-bold leading-relaxed">
-        时间戳转换在 Unix Epoch 秒级/毫秒级时间戳与当前本地时间之间进行相互转换。提供“实时更新”按钮方便调试。
+        Unix 时间戳是从 1970-01-01 起算的秒数（或毫秒数）。调试日志、接口返回时间、数据库存储经常用到它。本工具帮你和可读日期自由互转，并实时显示当前时间戳。
       </p>
     </ToolDetail>
   </div>
 </template>
 
 <script setup lang="ts">
+import { ref, onMounted, onUnmounted } from 'vue'
 import DetailHeader from '../../Layout/DetailHeader.vue'
 import ToolDetail from '../../Layout/ToolDetail.vue'
+
+const nowText = ref('')
+const sec = ref(0)
+const ms = ref(0)
+const tsInput = ref('')
+const tsIsMs = ref(false)
+const tsResult = ref('')
+const dateInput = ref('')
+const dateSec = ref('')
+const dateMs = ref('')
+
+let timer: number | null = null
+
+function pad(n: number) {
+  return n.toString().padStart(2, '0')
+}
+function fmt(d: Date): string {
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`
+}
+function toLocalInput(d: Date): string {
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`
+}
+
+function tick() {
+  const d = new Date()
+  nowText.value = fmt(d)
+  sec.value = Math.floor(d.getTime() / 1000)
+  ms.value = d.getTime()
+}
+
+function tsToDate() {
+  const raw = tsInput.value.trim()
+  if (!raw || !/^\d+$/.test(raw)) {
+    tsResult.value = ''
+    return
+  }
+  let n = Number(raw)
+  if (!tsIsMs.value && raw.length <= 11) n = n * 1000
+  const d = new Date(n)
+  tsResult.value = isNaN(d.getTime()) ? '无效时间戳' : fmt(d)
+}
+
+function dateToTs() {
+  if (!dateInput.value) {
+    dateSec.value = ''
+    dateMs.value = ''
+    return
+  }
+  const d = new Date(dateInput.value)
+  if (isNaN(d.getTime())) {
+    dateSec.value = ''
+    dateMs.value = ''
+    return
+  }
+  dateSec.value = String(Math.floor(d.getTime() / 1000))
+  dateMs.value = String(d.getTime())
+}
+
+function useNow() {
+  dateInput.value = toLocalInput(new Date())
+  dateToTs()
+}
+
+onMounted(() => {
+  tick()
+  timer = window.setInterval(tick, 1000)
+  useNow()
+})
+onUnmounted(() => {
+  if (timer) clearInterval(timer)
+})
 </script>

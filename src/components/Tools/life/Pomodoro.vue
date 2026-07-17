@@ -1,39 +1,93 @@
-<template>
-  <div class="space-y-6">
-    <!-- 详情头部 -->
-    <DetailHeader />
+<script setup lang="ts">
+import { ref, onUnmounted } from 'vue'
+import DetailHeader from '../../Layout/DetailHeader.vue'
+import ToolDetail from '../../Layout/ToolDetail.vue'
 
-    <!-- 工具主体框 (开发中静态占位) -->
-    <div class="comic-panel p-8 md:p-12 bg-white text-center space-y-6 relative overflow-hidden">
-      <!-- 装饰用网点底纹 -->
-      <div class="absolute inset-0 comic-dots-pattern opacity-5 pointer-events-none"></div>
-      
-      <div class="relative z-10">
-        <div class="text-6xl md:text-7xl select-none animate-bounce mb-4">🛠️</div>
-        <h2 class="text-2xl md:text-3xl font-black text-comic-ink tracking-wide">
-          【番茄钟】开发中
-        </h2>
-        <p class="text-sm md:text-base font-bold text-comic-ink/60 max-w-md mx-auto leading-relaxed mt-2">
-          当前工具栏目已注册成功，页面骨架及视觉排版已就绪。主策划正在编写【番茄钟】的本地业务计算逻辑，敬请期待！
-        </p>
-        <div class="pt-6">
-          <router-link to="/" class="comic-btn">
-            返回首页列表
-          </router-link>
-        </div>
+const MODE = { work: 25 * 60, break: 5 * 60 }
+const mode = ref<'work' | 'break'>('work')
+const remain = ref(MODE.work)
+const running = ref(false)
+const round = ref(1)
+let timer: number | null = null
+
+function beep() {
+  const ctx = new (window.AudioContext || (window as any).webkitAudioContext)()
+  const o = ctx.createOscillator()
+  const g = ctx.createGain()
+  o.connect(g); g.connect(ctx.destination)
+  o.frequency.value = 880
+  o.type = 'square'
+  g.gain.setValueAtTime(0.3, ctx.currentTime)
+  o.start()
+  setTimeout(() => { o.stop(); ctx.close() }, 300)
+}
+
+function tick() {
+  remain.value--
+  if (remain.value <= 0) {
+    beep()
+    if (mode.value === 'work') {
+      mode.value = 'break'
+      remain.value = MODE.break
+    } else {
+      mode.value = 'work'
+      remain.value = MODE.work
+      round.value++
+    }
+  }
+}
+
+function start() {
+  if (running.value) return
+  running.value = true
+  timer = window.setInterval(tick, 1000)
+}
+function pause() {
+  running.value = false
+  if (timer) { clearInterval(timer); timer = null }
+}
+function reset() {
+  pause()
+  mode.value = 'work'
+  remain.value = MODE.work
+  round.value = 1
+}
+function skip() {
+  remain.value = 0
+  tick()
+}
+
+const mm = () => String(Math.floor(remain.value / 60)).padStart(2, '0')
+const ss = () => String(remain.value % 60).padStart(2, '0')
+
+onUnmounted(() => { if (timer) clearInterval(timer) })
+</script>
+
+<template>
+  <div class="flex flex-col mt-3 flex-1">
+    <DetailHeader title="漫画专注番茄钟" icon="🍅" badge="生活" category="生活实用" />
+
+    <div class="comic-paper p-4 rounded-2xl flex flex-col items-center">
+      <div class="comic-bubble mb-3" :class="mode === 'work' ? 'comic-bubble-red' : ''">
+        {{ mode === 'work' ? '🍅 专注工作中' : '☕ 休息一下' }}
+      </div>
+
+      <div class="comic-title-hero-cn text-6xl my-4" style="-webkit-text-stroke: 3px #000;">
+        {{ mm() }}:{{ ss() }}
+      </div>
+
+      <div class="comic-stat-box comic-btn-blue text-white">第 {{ round }} 个番茄</div>
+
+      <div class="flex gap-3 mt-5">
+        <button class="comic-btn comic-btn-sm comic-btn-green" v-if="!running" @click="start">▶ 开始</button>
+        <button class="comic-btn comic-btn-sm comic-btn-red" v-else @click="pause">⏸ 暂停</button>
+        <button class="comic-btn comic-btn-sm" @click="skip">⏭ 跳过</button>
+        <button class="comic-btn comic-btn-sm" @click="reset">🔄 重置</button>
       </div>
     </div>
 
-    <!-- 详细说明 -->
-    <ToolDetail>
-      <p class="text-sm font-bold leading-relaxed">
-        番茄工作法引导你专注 25 分钟然后休息 5 分钟。本工具提供清脆的翻页钟风格和计时结束的提示音，帮助提升专注度。
-      </p>
+    <ToolDetail title="描述">
+      <p class="comic-text">番茄工作法计时器：25 分钟专注 + 5 分钟休息，每完成一个番茄轮次自动计数。时间到用 Web Audio 蜂鸣提示，全程本地运行。</p>
     </ToolDetail>
   </div>
 </template>
-
-<script setup lang="ts">
-import DetailHeader from '../../Layout/DetailHeader.vue'
-import ToolDetail from '../../Layout/ToolDetail.vue'
-</script>

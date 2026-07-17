@@ -1,39 +1,99 @@
 <template>
   <div class="space-y-6">
-    <!-- 详情头部 -->
-    <DetailHeader />
+    <DetailHeader title="Base64编解码" icon="🔐" category="dev" />
 
-    <!-- 工具主体框 (开发中静态占位) -->
-    <div class="comic-panel p-8 md:p-12 bg-white text-center space-y-6 relative overflow-hidden">
-      <!-- 装饰用网点底纹 -->
+    <div class="comic-panel bg-white p-6 md:p-8 space-y-5 relative overflow-hidden">
       <div class="absolute inset-0 comic-dots-pattern opacity-5 pointer-events-none"></div>
-      
-      <div class="relative z-10">
-        <div class="text-6xl md:text-7xl select-none animate-bounce mb-4">🛠️</div>
-        <h2 class="text-2xl md:text-3xl font-black text-comic-ink tracking-wide">
-          【Base64编解码】开发中
-        </h2>
-        <p class="text-sm md:text-base font-bold text-comic-ink/60 max-w-md mx-auto leading-relaxed mt-2">
-          当前工具栏目已注册成功，页面骨架及视觉排版已就绪。主策划正在编写【Base64编解码】的本地业务计算逻辑，敬请期待！
-        </p>
-        <div class="pt-6">
-          <router-link to="/" class="comic-btn">
-            返回首页列表
-          </router-link>
+      <div class="relative z-10 space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <label class="font-black text-comic-ink text-lg">🔓 原始文本</label>
+          <div class="flex gap-2">
+            <button class="comic-btn comic-btn-sm" @click="fillExample">填充示例</button>
+            <button class="comic-btn comic-btn-sm comic-btn-red" @click="copyText(content)">复制</button>
+          </div>
         </div>
+        <textarea
+          v-model="content"
+          @input="encode"
+          rows="7"
+          class="comic-input w-full font-mono text-sm"
+          placeholder="输入明文，自动编码到下方…"
+        ></textarea>
+
+        <div class="flex flex-wrap gap-2">
+          <button class="comic-btn comic-btn-blue" @click="encode">▶ 编码</button>
+          <button class="comic-btn comic-btn-yellow" @click="decode">◀ 解码</button>
+          <button class="comic-btn comic-btn-red comic-btn-sm" @click="clearAll">🧹 清空</button>
+        </div>
+
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <label class="font-black text-comic-ink text-lg">🔒 Base64 结果</label>
+          <button class="comic-btn comic-btn-sm comic-btn-red" @click="copyText(result)">复制</button>
+        </div>
+        <textarea
+          v-model="result"
+          @input="decode"
+          rows="7"
+          class="comic-input w-full font-mono text-sm"
+          placeholder="输入/粘贴 Base64，自动解码到上方…"
+        ></textarea>
       </div>
     </div>
 
-    <!-- 详细说明 -->
     <ToolDetail>
       <p class="text-sm font-bold leading-relaxed">
-        Base64编解码工具支持 UTF-8 文本的编码和解码，后续还会支持将小文件/小图片直接在本地编码为 Base64 DataURL。
+        Base64 是把任意文本（含中文）转成 64 个字符组成的编码，常用于在 URL、邮件、CSS 中安全传输二进制数据。本工具纯本地运算，双向实时转换，不上传任何内容。
       </p>
     </ToolDetail>
   </div>
 </template>
 
 <script setup lang="ts">
+import { ref } from 'vue'
 import DetailHeader from '../../Layout/DetailHeader.vue'
 import ToolDetail from '../../Layout/ToolDetail.vue'
+import { copyText } from '../../../utils/clipboard'
+
+const content = ref('')
+const result = ref('')
+const syncing = ref(false)
+
+function utf8ToB64(s: string): string {
+  return btoa(unescape(encodeURIComponent(s)))
+}
+function b64ToUtf8(s: string): string {
+  return decodeURIComponent(escape(atob(s)))
+}
+
+function encode() {
+  if (syncing.value) return
+  syncing.value = true
+  try {
+    result.value = content.value ? utf8ToB64(content.value) : ''
+  } finally {
+    syncing.value = false
+  }
+}
+
+function decode() {
+  if (syncing.value) return
+  syncing.value = true
+  try {
+    content.value = result.value ? b64ToUtf8(result.value) : ''
+  } catch (e) {
+    // 非法 Base64 忽略，不打断输入
+  } finally {
+    syncing.value = false
+  }
+}
+
+function clearAll() {
+  content.value = ''
+  result.value = ''
+}
+
+function fillExample() {
+  content.value = 'Hello World! 你好世界！'
+  encode()
+}
 </script>

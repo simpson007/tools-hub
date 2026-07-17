@@ -23,6 +23,7 @@
         <Floor />
       </main>
     </div>
+    <ToastHost />
   </div>
 </template>
 
@@ -30,6 +31,7 @@
 import Header from './components/Layout/Header.vue'
 import Left from './components/Layout/Left.vue'
 import Floor from './components/Layout/Floor.vue'
+import ToastHost from './components/Layout/ToastHost.vue'
 </script>
 
 <style>

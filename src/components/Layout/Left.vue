@@ -32,7 +32,7 @@
               store.activeCategory === '' ? 'bg-comic-yellow' : ''
             ]"
           >
-            <span class="text-lg">🎡</span>
+            <img :src="brandIcons.mark" alt="" width="32" height="32" class="w-8 h-8 object-contain" />
             <span class="font-extrabold">显示全部</span>
           </button>
           
@@ -46,7 +46,7 @@
               store.activeCategory === cat.key ? 'bg-comic-yellow' : ''
             ]"
           >
-            <span class="text-xl">{{ cat.icon }}</span>
+            <img :src="cat.icon" alt="" width="32" height="32" loading="lazy" decoding="async" class="w-8 h-8 object-contain" />
             <span class="font-extrabold">{{ cat.title }}</span>
           </button>
         </div>
@@ -71,6 +71,7 @@
 import { useRoute, useRouter } from 'vue-router'
 import { categories } from '../../data/tools'
 import { useComponentStore } from '../../store/component'
+import { brandIcons } from '../../utils/iconAssets'
 
 const store = useComponentStore()
 const route = useRoute()

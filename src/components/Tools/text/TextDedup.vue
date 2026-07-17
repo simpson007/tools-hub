@@ -1,39 +1,70 @@
-<template>
-  <div class="space-y-6">
-    <!-- 详情头部 -->
-    <DetailHeader />
+<script setup lang="ts">
+import { ref, computed } from 'vue'
+import DetailHeader from '../../Layout/DetailHeader.vue'
+import ToolDetail from '../../Layout/ToolDetail.vue'
+import { copyText } from '../../../utils/clipboard'
 
-    <!-- 工具主体框 (开发中静态占位) -->
-    <div class="comic-panel p-8 md:p-12 bg-white text-center space-y-6 relative overflow-hidden">
-      <!-- 装饰用网点底纹 -->
-      <div class="absolute inset-0 comic-dots-pattern opacity-5 pointer-events-none"></div>
-      
-      <div class="relative z-10">
-        <div class="text-6xl md:text-7xl select-none animate-bounce mb-4">🛠️</div>
-        <h2 class="text-2xl md:text-3xl font-black text-comic-ink tracking-wide">
-          【文本去重】开发中
-        </h2>
-        <p class="text-sm md:text-base font-bold text-comic-ink/60 max-w-md mx-auto leading-relaxed mt-2">
-          当前工具栏目已注册成功，页面骨架及视觉排版已就绪。主策划正在编写【文本去重】的本地业务计算逻辑，敬请期待！
-        </p>
-        <div class="pt-6">
-          <router-link to="/" class="comic-btn">
-            返回首页列表
-          </router-link>
-        </div>
+const input = ref('苹果\n香蕉\n苹果\n橙子\n香蕉')
+const ignoreCase = ref(false)
+const ignoreSpace = ref(false)
+
+const lines = computed(() => input.value.split('\n'))
+
+const deduped = computed(() => {
+  const seen = new Set<string>()
+  const out: string[] = []
+  for (const raw of lines.value) {
+    let key = raw
+    if (ignoreSpace.value) key = key.trim()
+    if (ignoreCase.value) key = key.toLowerCase()
+    if (key === '' && raw === '') {
+      // 保留空行但不过滤重复空行
+      out.push(raw)
+      continue
+    }
+    if (seen.has(key)) continue
+    seen.add(key)
+    out.push(raw)
+  }
+  return out
+})
+
+const result = computed(() => deduped.value.join('\n'))
+const removed = computed(() => lines.value.length - deduped.value.length)
+
+function clearAll() { input.value = '' }
+async function copyRes() { await copyText(result.value) }
+</script>
+
+<template>
+  <div class="flex flex-col mt-3 flex-1">
+    <DetailHeader title="文本去重" icon="🧹" badge="文本" category="文本处理" />
+
+    <div class="comic-paper p-4 rounded-2xl">
+      <label class="comic-label">原始文本（每行一条）</label>
+      <textarea v-model="input" class="comic-input h-40" placeholder="每行一条，自动去除重复行" />
+
+      <div class="flex flex-wrap gap-4 mt-3">
+        <label class="comic-check">
+          <input type="checkbox" v-model="ignoreCase" /> 忽略大小写
+        </label>
+        <label class="comic-check">
+          <input type="checkbox" v-model="ignoreSpace" /> 忽略首尾空格
+        </label>
       </div>
+
+      <div class="flex gap-3 mt-3">
+        <button class="comic-btn comic-btn-sm" @click="copyRes">📋 复制结果</button>
+        <button class="comic-btn comic-btn-sm comic-btn-red" @click="clearAll">🗑 清空</button>
+        <span class="comic-stat-box">共 {{ lines.length }} 行 · 去除 {{ removed }} 行重复</span>
+      </div>
+
+      <label class="comic-label mt-4">去重结果</label>
+      <textarea :value="result" class="comic-input h-40 bg-yellow-50" readonly />
     </div>
 
-    <!-- 详细说明 -->
-    <ToolDetail>
-      <p class="text-sm font-bold leading-relaxed">
-        文本去重将帮助你快速清洗数据，每行作为一个独立条目，支持是否区分大小写、去除前后空格以及按字母排序。
-      </p>
+    <ToolDetail title="描述">
+      <p class="comic-text">按行对文本去重，支持忽略大小写与首尾空格。常用于清洗日志、名单、关键词列表。</p>
     </ToolDetail>
   </div>
 </template>
-
-<script setup lang="ts">
-import DetailHeader from '../../Layout/DetailHeader.vue'
-import ToolDetail from '../../Layout/ToolDetail.vue'
-</script>

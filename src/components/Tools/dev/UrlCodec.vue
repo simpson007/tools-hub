@@ -1,39 +1,122 @@
 <template>
   <div class="space-y-6">
-    <!-- 详情头部 -->
-    <DetailHeader />
+    <DetailHeader title="URL编解码" icon="🌐" category="dev" />
 
-    <!-- 工具主体框 (开发中静态占位) -->
-    <div class="comic-panel p-8 md:p-12 bg-white text-center space-y-6 relative overflow-hidden">
-      <!-- 装饰用网点底纹 -->
+    <div class="comic-panel bg-white p-6 md:p-8 space-y-5 relative overflow-hidden">
       <div class="absolute inset-0 comic-dots-pattern opacity-5 pointer-events-none"></div>
-      
-      <div class="relative z-10">
-        <div class="text-6xl md:text-7xl select-none animate-bounce mb-4">🛠️</div>
-        <h2 class="text-2xl md:text-3xl font-black text-comic-ink tracking-wide">
-          【URL编解码】开发中
-        </h2>
-        <p class="text-sm md:text-base font-bold text-comic-ink/60 max-w-md mx-auto leading-relaxed mt-2">
-          当前工具栏目已注册成功，页面骨架及视觉排版已就绪。主策划正在编写【URL编解码】的本地业务计算逻辑，敬请期待！
-        </p>
-        <div class="pt-6">
-          <router-link to="/" class="comic-btn">
-            返回首页列表
-          </router-link>
+      <div class="relative z-10 space-y-4">
+        <label class="font-black text-comic-ink text-lg">🔗 输入文本或 URL</label>
+        <textarea
+          v-model="input"
+          rows="5"
+          class="comic-input w-full font-mono text-sm"
+          placeholder="例如：漫画工具箱 https://example.com?name=张三&x=1"
+        ></textarea>
+
+        <div class="flex flex-wrap gap-2">
+          <button class="comic-btn comic-btn-blue comic-btn-sm" @click="doEncode">编码 encode</button>
+          <button class="comic-btn comic-btn-yellow comic-btn-sm" @click="doDecode">解码 decode</button>
+          <button class="comic-btn comic-btn-sm" @click="parseQuery" :disabled="!input">解析参数</button>
+          <button class="comic-btn comic-btn-red comic-btn-sm" @click="clearAll">🧹 清空</button>
+        </div>
+
+        <label class="font-black text-comic-ink text-lg">📤 结果</label>
+        <textarea
+          v-model="output"
+          rows="5"
+          readonly
+          class="comic-input w-full font-mono text-sm bg-comic-paper"
+          placeholder="结果将显示在这里…"
+        ></textarea>
+        <div class="flex justify-end">
+          <button class="comic-btn comic-btn-red comic-btn-sm" :disabled="!output" @click="copy(output)">复制结果</button>
+        </div>
+
+        <div v-if="queryParams.length" class="border-t-3 border-comic-ink pt-4">
+          <div class="font-black text-comic-ink text-lg mb-2">🔍 Query 参数解析</div>
+          <div class="space-y-2">
+            <div
+              v-for="(p, i) in queryParams"
+              :key="i"
+              class="flex items-center gap-2 border-3 border-comic-ink rounded px-3 py-1.5 bg-comic-yellow"
+            >
+              <span class="font-black text-comic-ink text-sm">{{ p.key }}</span>
+              <span class="text-comic-ink/50">=</span>
+              <span class="flex-1 font-bold text-comic-ink break-all">{{ p.value }}</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- 详细说明 -->
     <ToolDetail>
       <p class="text-sm font-bold leading-relaxed">
-        URL编解码用于对 URL 中的特殊查询字符进行编码（encodeURIComponent）及解码，防止参数中的特殊符号引起路由歧义。
+        URL 编码把中文、空格等特殊字符转成 %XX 形式，保证在地址栏和请求中安全传输；解码则还原。还附带 Query 参数一键拆解，调试接口时超好用。
       </p>
     </ToolDetail>
   </div>
 </template>
 
 <script setup lang="ts">
+import { ref } from 'vue'
 import DetailHeader from '../../Layout/DetailHeader.vue'
 import ToolDetail from '../../Layout/ToolDetail.vue'
+import { copyText } from '../../../utils/clipboard'
+
+const input = ref('')
+const output = ref('')
+const queryParams = ref<{ key: string; value: string }[]>([])
+
+function doEncode() {
+  try {
+    output.value = encodeURIComponent(input.value)
+  } catch (e) {
+    output.value = '编码失败'
+  }
+}
+
+function doDecode() {
+  try {
+    output.value = decodeURIComponent(input.value)
+  } catch (e) {
+    output.value = '解码失败：包含非法转义序列'
+  }
+}
+
+function parseQuery() {
+  let s = input.value
+  const qIdx = s.indexOf('?')
+  if (qIdx >= 0) s = s.slice(qIdx + 1)
+  const hashIdx = s.indexOf('#')
+  if (hashIdx >= 0) s = s.slice(0, hashIdx)
+  const out: { key: string; value: string }[] = []
+  if (s) {
+    s.split('&').forEach(pair => {
+      if (!pair) return
+      const eq = pair.indexOf('=')
+      if (eq < 0) {
+        out.push({ key: decodeURIComponent(pair), value: '' })
+      } else {
+        out.push({
+          key: decodeURIComponent(pair.slice(0, eq)),
+          value: decodeURIComponent(pair.slice(eq + 1)),
+        })
+      }
+    })
+  }
+  queryParams.value = out
+  if (out.length) {
+    output.value = out.map(p => `${p.key}=${p.value}`).join('\n')
+  }
+}
+
+function clearAll() {
+  input.value = ''
+  output.value = ''
+  queryParams.value = []
+}
+
+function copy(text: string) {
+  if (text) copyText(text)
+}
 </script>

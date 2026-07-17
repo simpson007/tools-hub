@@ -5,7 +5,7 @@
       to="/" 
       class="flex items-center gap-2 md:gap-3 active:scale-95 transition-transform duration-100 animate-pulse"
     >
-      <img src="/logo.svg" alt="Logo" class="w-9 h-9 md:w-10 md:h-10 select-none pointer-events-none" />
+      <img :src="brandIcons.mark" alt="COMIC BOX" width="40" height="40" class="w-9 h-9 md:w-10 md:h-10 object-contain select-none pointer-events-none" />
       <span class="text-xl md:text-3xl tracking-widest comic-title-hero py-1">
         COMIC BOX
       </span>
@@ -43,6 +43,7 @@
 import { watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useComponentStore } from '../../store/component'
+import { brandIcons } from '../../utils/iconAssets'
 
 const store = useComponentStore()
 const route = useRoute()

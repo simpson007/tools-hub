@@ -265,4 +265,144 @@ body {
   50% { transform: rotate(-5deg) scale(1.06); }
 }
 
+/* 小号按钮 */
+.comic-btn-sm {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.9rem;
+  border-width: 3px;
+  box-shadow: 3px 3px 0 0 var(--ink);
+  letter-spacing: 0.04em;
+}
+
+.comic-btn-sm:hover {
+  box-shadow: 4px 4px 0 0 var(--ink);
+}
+
+.comic-btn-sm:active {
+  box-shadow: 1px 1px 0 0 var(--ink);
+}
+
+.comic-btn-sm:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: 3px 3px 0 0 var(--ink);
+}
+
+/* 统计数字卡 */
+.comic-stat-box {
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  padding: 0.75rem 0.5rem;
+  text-align: center;
+  box-shadow: 3px 3px 0 0 var(--ink);
+}
+
+/* 浅色纸面底（只读框/面板内块） */
+.comic-paper {
+  background-color: var(--paper);
+}
+
+/* 表单标签 */
+.comic-label {
+  display: block;
+  font-family: 'Bangers', cursive, sans-serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+  margin-bottom: 0.3rem;
+}
+
+/* 复选行 */
+.comic-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.comic-check input[type='checkbox'],
+.comic-check input[type='radio'] {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--comic-red);
+}
+
+/* 普通正文文字 */
+.comic-text {
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--panel-dark);
+}
+
+/* 激活态按钮（用于切换模式） */
+.comic-btn-active {
+  background-color: var(--comic-blue);
+  color: #ffffff;
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 0 var(--ink);
+}
+
+/* 对话框 */
+.comic-bubble {
+  display: inline-block;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  padding: 0.5rem 0.9rem;
+  background: #fff;
+  box-shadow: 3px 3px 0 0 var(--ink);
+  font-weight: 700;
+}
+.comic-bubble-red {
+  background: var(--comic-red);
+  color: #fff;
+}
+
+/* 等宽字体（代码/正则） */
+.comic-monospace {
+  font-family: 'Fira Code', 'SF Mono', Menlo, Consolas, monospace;
+}
+
+/* 正则高亮 */
+.comic-mark {
+  background: var(--comic-yellow);
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  padding: 0 2px;
+  font-weight: 700;
+}
+
+/* 捕获组明细行 */
+.comic-cap-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0.6rem;
+  margin-bottom: 0.4rem;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 2px 2px 0 0 var(--ink);
+  flex-wrap: wrap;
+}
+.comic-cap-idx {
+  font-family: 'Bangers', cursive, sans-serif;
+  background: var(--comic-blue);
+  color: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  width: 1.8rem;
+  height: 1.8rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.comic-cap-val {
+  font-family: 'Fira Code', monospace;
+  font-weight: 700;
+}
+.comic-cap-groups {
+  font-size: 0.85rem;
+  color: var(--panel-dark);
+}
 

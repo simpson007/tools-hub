@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
+import { createRouter, createWebHashHistory, type RouteRecordRaw } from 'vue-router'
 import { tools } from '../data/tools'
 
 // 静态页面路由
@@ -31,7 +31,7 @@ tools.forEach(tool => {
 })
 
 const router = createRouter({
-  history: createWebHistory(),
+  history: createWebHashHistory(),
   routes,
   scrollBehavior(_to, _from, savedPosition) {
     if (savedPosition) {
@@ -46,6 +46,18 @@ const router = createRouter({
 router.beforeEach((to, _from, next) => {
   if (to.meta?.title) {
     document.title = to.meta.title as string
+  }
+  if ((to.meta as any)?.toolInfo?.key) {
+    try {
+      const raw = localStorage.getItem('comicbox:recent')
+      const arr: string[] = raw ? JSON.parse(raw).filter((x: unknown) => typeof x === 'string') : []
+      const key = (to.meta as any).toolInfo.key as string
+      const i = arr.indexOf(key)
+      if (i >= 0) arr.splice(i, 1)
+      arr.unshift(key)
+      if (arr.length > 8) arr.length = 8
+      localStorage.setItem('comicbox:recent', JSON.stringify(arr))
+    } catch { /* ignore */ }
   }
   next()
 })
