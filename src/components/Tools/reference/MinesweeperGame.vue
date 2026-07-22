@@ -354,66 +354,68 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="flex flex-col mt-3 ml-4 flex-1 mr-3">
-    <DetailHeader :title="info.title"></DetailHeader>
+  <div class="flex flex-col mt-3 flex-1">
+    <DetailHeader :title="info.title" icon="💣" badge="游戏" category="娱乐游戏" />
 
-    <div class="p-6 rounded-2xl bg-white shadow-sm border border-gray-200">
-      <div class="max-w-4xl mx-auto">
-        <!-- 游戏信息 -->
-        <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-6">
-          <div class="text-center bg-blue-50 p-3 rounded-lg border border-blue-200">
-            <h3 class="text-sm font-medium text-blue-900">{{ $tr('时间') }}</h3>
-            <p class="text-xl font-bold text-blue-600">{{ formatTime(gameState.time) }}</p>
+    <div class="comic-panel p-5 md:p-8 bg-white">
+      <div class="max-w-4xl mx-auto space-y-6">
+        <!-- 漫画风格指标 -->
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-3 md:gap-4">
+          <div class="comic-stat-box bg-comic-yellow border-3 border-comic-ink rounded-xl p-3 text-center shadow-comic-sm">
+            <h3 class="text-xs font-black uppercase text-comic-ink">{{ $tr('时间') }}</h3>
+            <p class="text-2xl font-black text-comic-ink mt-1">{{ formatTime(gameState.time) }}</p>
           </div>
-          <div class="text-center bg-green-50 p-3 rounded-lg border border-green-200">
-            <h3 class="text-sm font-medium text-green-900">{{ $tr('最高分') }}</h3>
-            <p class="text-xl font-bold text-green-600">{{ formatTime(gameState.highScore) }}</p>
+          <div class="comic-stat-box bg-comic-green border-3 border-comic-ink rounded-xl p-3 text-center shadow-comic-sm">
+            <h3 class="text-xs font-black uppercase text-white filter drop-shadow-[1px_1px_0px_#000]">{{ $tr('最高分') }}</h3>
+            <p class="text-2xl font-black text-white filter drop-shadow-[1.5px_1.5px_0px_#000] mt-1">{{ formatTime(gameState.highScore) }}</p>
           </div>
-          <div class="text-center bg-red-50 p-3 rounded-lg border border-red-200">
-            <h3 class="text-sm font-medium text-red-900">{{ $tr('剩余地雷') }}</h3>
-            <p class="text-xl font-bold text-red-600">{{ gameState.minesLeft }}</p>
+          <div class="comic-stat-box bg-comic-red border-3 border-comic-ink rounded-xl p-3 text-center shadow-comic-sm">
+            <h3 class="text-xs font-black uppercase text-white filter drop-shadow-[1px_1px_0px_#000]">{{ $tr('剩余地雷') }}</h3>
+            <p class="text-2xl font-black text-white filter drop-shadow-[1.5px_1.5px_0px_#000] mt-1">{{ gameState.minesLeft }}</p>
           </div>
-          <div class="text-center bg-purple-50 p-3 rounded-lg border border-purple-200">
-            <h3 class="text-sm font-medium text-purple-900">{{ $tr('游戏板') }}</h3>
-            <p class="text-xl font-bold text-purple-600">{{ config.width }}×{{ config.height }}</p>
+          <div class="comic-stat-box bg-comic-blue border-3 border-comic-ink rounded-xl p-3 text-center shadow-comic-sm">
+            <h3 class="text-xs font-black uppercase text-white filter drop-shadow-[1px_1px_0px_#000]">{{ $tr('游戏板') }}</h3>
+            <p class="text-2xl font-black text-white filter drop-shadow-[1.5px_1.5px_0px_#000] mt-1">{{ config.width }}×{{ config.height }}</p>
           </div>
-          <div class="text-center bg-orange-50 p-3 rounded-lg border border-orange-200">
-            <h3 class="text-sm font-medium text-orange-900">{{ $tr('地雷数') }}</h3>
-            <p class="text-xl font-bold text-orange-600">{{ config.mines }}</p>
+          <div class="comic-stat-box bg-comic-paper border-3 border-comic-ink rounded-xl p-3 text-center shadow-comic-sm">
+            <h3 class="text-xs font-black uppercase text-comic-ink">{{ $tr('地雷数') }}</h3>
+            <p class="text-2xl font-black text-comic-ink mt-1">{{ config.mines }}</p>
           </div>
         </div>
 
-        <!-- 游戏控制 -->
-        <div class="flex justify-center mb-6">
-          <el-button 
-            v-if="gameState.gameOver || gameState.won"
+        <!-- 游戏控制按钮 -->
+        <div class="flex justify-center my-4">
+          <button 
             @click="restartGame" 
-            type="success"
-            class="bg-green-500 hover:bg-green-600 border-green-600"
+            class="comic-btn comic-btn-yellow text-base py-2.5 px-6 shadow-comic-md transform hover:scale-105"
           >
-            {{ $tr('重新开始') }}
-          </el-button>
+            🔄 {{ $tr('重新开始') }}
+          </button>
         </div>
 
-        <!-- 游戏区域 -->
-        <div class="flex justify-center mb-6">
+        <!-- 扫雷阵地 (黑粗描边 + 偏置投影 + 明黄复古未翻卡片) -->
+        <div class="flex justify-center my-6">
           <div 
-            class="bg-gray-300 p-4 rounded-lg shadow-lg"
+            class="bg-comic-paper border-4 border-comic-ink p-4 rounded-2xl shadow-comic-lg select-none box-content"
             :style="{
               display: 'grid',
               gridTemplateColumns: `repeat(${config.width}, ${config.cellSize}px)`,
-              gap: '1px'
+              gap: '2px'
             }"
           >
             <template v-for="(row, y) in board" :key="`row-${y}`">
               <template v-for="(cell, x) in row" :key="`${x}-${y}`">
                 <div
-                  class="cursor-pointer select-none"
-                  :class="getCellClass(cell)"
+                  class="cursor-pointer select-none border-2 border-comic-ink flex items-center justify-center font-black transition-transform transform active:scale-95 shadow-comic-xs rounded-sm"
+                  :class="[
+                    cell.isRevealed 
+                      ? (cell.isMine ? 'bg-comic-red text-white' : 'bg-white text-comic-ink')
+                      : (cell.isFlagged ? 'bg-comic-blue text-white' : 'bg-comic-yellow hover:bg-yellow-300')
+                  ]"
                   :style="{
                     width: config.cellSize + 'px',
                     height: config.cellSize + 'px',
-                    fontSize: config.cellSize * 0.4 + 'px'
+                    fontSize: config.cellSize * 0.45 + 'px'
                   }"
                   @click="revealCell(x, y)"
                   @contextmenu.prevent="toggleFlag(x, y)"
@@ -421,7 +423,10 @@ onUnmounted(() => {
                   @touchend="handleTouchEnd($event, x, y)"
                   @touchmove="handleTouchMove($event)"
                 >
-                  <span :class="getNumberColor(cell)" v-html="getCellContent(cell)">
+                  <span v-if="cell.isFlagged">🚩</span>
+                  <span v-else-if="cell.isRevealed && cell.isMine">💣</span>
+                  <span v-else-if="cell.isRevealed && cell.neighborMines > 0" :class="getNumberColor(cell)">
+                    {{ cell.neighborMines }}
                   </span>
                 </div>
               </template>
@@ -429,74 +434,30 @@ onUnmounted(() => {
           </div>
         </div>
 
-        <!-- 获胜提示 -->
-        <div v-if="gameState.won" class="text-center mb-6">
-          <div class="bg-green-50 border-2 border-green-300 rounded-lg p-4 shadow-md">
-            <h3 class="text-lg font-medium text-green-900 mb-2">{{ $tr('恭喜获胜！') }}</h3>
-            <p class="text-green-600">{{ $tr('用时:') }} {{ formatTime(gameState.time) }}</p>
-            <p v-if="gameState.time < gameState.highScore || gameState.highScore === 0" class="text-yellow-600 font-medium mt-2">
-              {{ $tr('新纪录！恭喜你创造了新的最快时间！') }}
-            </p>
-          </div>
+        <!-- 结算卡片 -->
+        <div v-if="gameState.won" class="comic-panel bg-comic-yellow/20 border-3 border-comic-ink p-6 text-center rounded-xl shadow-comic-md">
+          <h3 class="text-2xl font-black text-comic-ink mb-2">🎉 {{ $tr('恭喜获胜！扫雷成功！') }}</h3>
+          <p class="text-base font-black text-comic-ink my-2">{{ $tr('用时:') }} <span class="text-comic-blue text-xl">{{ formatTime(gameState.time) }}</span></p>
         </div>
 
-        <!-- 游戏结束提示 -->
-        <div v-if="gameState.gameOver" class="text-center mb-6">
-          <div class="bg-red-50 border-2 border-red-300 rounded-lg p-4 shadow-md">
-            <h3 class="text-lg font-medium text-red-900 mb-2">{{ $tr('游戏结束！') }}</h3>
-            <p class="text-red-600">{{ $tr('用时:') }} {{ formatTime(gameState.time) }}</p>
-            <p class="text-red-600">{{ $tr('踩到地雷了，再接再厉！') }}</p>
-          </div>
+        <div v-if="gameState.gameOver" class="comic-panel bg-comic-red/10 border-3 border-comic-ink p-6 text-center rounded-xl shadow-comic-md">
+          <h3 class="text-2xl font-black text-comic-ink mb-2">💥 {{ $tr('踩到地雷了！') }}</h3>
+          <p class="text-base font-black text-comic-ink my-2">{{ $tr('用时:') }} <span class="text-comic-red text-xl">{{ formatTime(gameState.time) }}</span></p>
         </div>
 
         <!-- 游戏说明 -->
-        <div class="bg-gray-50 rounded-lg p-4 border-2 border-gray-200 shadow-sm">
-          <h3 class="text-lg font-medium text-gray-900 mb-3">{{ $tr('游戏说明') }}</h3>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-600">
-            <div class="bg-white p-3 rounded border border-gray-200">
-              <p><strong class="text-blue-600">{{ $tr('游戏目标：') }}</strong>{{ $tr('找出所有地雷，避免踩到地雷') }}</p>
-              <p><strong class="text-blue-600">{{ $tr('操作方式：') }}</strong></p>
-              <ul class="list-disc list-inside ml-2 mt-1 space-y-1">
-                <li>{{ $tr('PC端：左键点击揭示，右键标记地雷') }}</li>
-                <li>{{ $tr('移动端：短按揭示，长按500毫秒标记地雷') }}</li>
-              </ul>
+        <div class="border-3 border-comic-ink rounded-xl p-5 bg-comic-paper shadow-comic-sm">
+          <h3 class="text-base font-black text-comic-ink mb-3 flex items-center gap-2">
+            <span>💥</span> {{ $tr('游戏说明') }}
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs md:text-sm font-bold text-comic-ink">
+            <div class="bg-white p-3 border-2 border-comic-ink rounded-lg shadow-comic-xs">
+              <p class="mb-1"><strong class="text-comic-blue">{{ $tr('游戏目标：') }}</strong>{{ $tr('找出所有地雷，避免踩到地雷') }}</p>
+              <p><strong class="text-comic-blue">{{ $tr('操作方式：') }}</strong>PC端左键点击揭示，右键插旗；移动端短按揭示，长按插旗。</p>
             </div>
-            <div class="bg-white p-3 rounded border border-gray-200">
-              <p><strong class="text-green-600">{{ $tr('数字含义：') }}</strong>{{ $tr('数字表示周围8个格子中地雷的数量') }}</p>
-              <p><strong class="text-red-600">{{ $tr('挑战：') }}</strong>{{ $tr('用最短时间找出所有地雷') }}</p>
-            </div>
-          </div>
-          
-          <!-- 详细玩法说明 -->
-          <div class="mt-4 bg-white p-4 rounded border border-gray-200">
-            <h4 class="text-md font-medium text-gray-800 mb-2">{{ $tr('详细玩法：') }}</h4>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-600">
-              <div>
-                <p class="font-medium text-gray-700 mb-2">🎯 {{ $tr('游戏规则：') }}</p>
-                <ul class="list-disc list-inside space-y-1">
-                  <li>{{ $tr('游戏开始时，地雷随机分布在格子中') }}</li>
-                  <li>{{ $tr('第一次点击永远不会踩到地雷') }}</li>
-                  <li>{{ $tr('数字表示周围8个格子中地雷的数量') }}</li>
-                  <li>{{ $tr('空白格子会自动揭示周围的格子') }}</li>
-                  <li>{{ $tr('标记所有地雷或揭示所有安全格子获胜') }}</li>
-                </ul>
-              </div>
-              <div>
-                <p class="font-medium text-gray-700 mb-2">🎮 {{ $tr('操作技巧：') }}</p>
-                <ul class="list-disc list-inside space-y-1">
-                  <li>{{ $tr('从角落开始，更容易找到突破口') }}</li>
-                  <li>{{ $tr('利用数字信息推理地雷位置') }}</li>
-                  <li>{{ $tr('标记确定的地雷，避免重复点击') }}</li>
-                  <li>{{ $tr('注意剩余地雷数量，帮助判断') }}</li>
-                  <li>{{ $tr('遇到困难时，可以重新开始游戏') }}</li>
-                </ul>
-              </div>
-            </div>
-            
-            <div class="mt-3 p-3 bg-yellow-50 rounded border border-yellow-200">
-              <p class="text-sm text-yellow-800">
-                <strong>💡 {{ $tr('提示：') }}</strong>{{ $tr('游戏会自动记录你的最快完成时间，挑战自己的记录吧！') }}
-              </p>
+            <div class="bg-white p-3 border-2 border-comic-ink rounded-lg shadow-comic-xs">
+              <p class="mb-1"><strong class="text-comic-green">{{ $tr('数字含义：') }}</strong>{{ $tr('数字表示周围8个格子中地雷的数量') }}</p>
+              <p><strong class="text-comic-red">{{ $tr('挑战：') }}</strong>{{ $tr('用最短时间找出所有地雷') }}</p>
             </div>
           </div>
         </div>
@@ -505,16 +466,9 @@ onUnmounted(() => {
 
     <!-- 工具详情 -->
     <ToolDetail title="描述">
-      <el-text>
-        经典扫雷游戏，考验你的逻辑推理能力：<br><br>
-        
-        游戏特色：经典扫雷玩法，数字提示系统，实时计时统计<br>
-        操作方式：左键点击揭示格子，右键标记地雷，数字表示周围地雷数<br>
-        游戏目标：找出所有地雷，避免踩到地雷，挑战最快时间<br>
-        训练效果：锻炼逻辑思维、推理能力和空间判断能力<br><br>
-        
-        适合所有年龄段，是经典的益智游戏。
-      </el-text>
+      <p class="comic-text font-bold leading-relaxed">
+        经典扫雷游戏，考验你的空间逻辑与严密推理！避开暗藏的危险地雷，破译所有数字提示排雷通关！
+      </p>
     </ToolDetail>
   </div>
 </template>
