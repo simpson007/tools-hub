@@ -5,35 +5,35 @@
     <div class="comic-panel bg-white p-6 md:p-8 space-y-5 relative overflow-hidden">
       <div class="absolute inset-0 comic-dots-pattern opacity-5 pointer-events-none"></div>
       <div class="relative z-10 space-y-4">
-        <label class="font-black text-comic-ink text-lg">🔗 输入文本或 URL</label>
+        <label class="font-black text-comic-ink text-lg">🔗 {{ $tr('输入文本或 URL') }}</label>
         <textarea
           v-model="input"
           rows="5"
           class="comic-input w-full font-mono text-sm"
-          placeholder="例如：漫画工具箱 https://example.com?name=张三&x=1"
+          :placeholder="$tr('例如：漫画工具箱 https://example.com?name=张三&x=1')"
         ></textarea>
 
         <div class="flex flex-wrap gap-2">
-          <button class="comic-btn comic-btn-blue comic-btn-sm" @click="doEncode">编码 encode</button>
-          <button class="comic-btn comic-btn-yellow comic-btn-sm" @click="doDecode">解码 decode</button>
-          <button class="comic-btn comic-btn-sm" @click="parseQuery" :disabled="!input">解析参数</button>
-          <button class="comic-btn comic-btn-red comic-btn-sm" @click="clearAll">🧹 清空</button>
+          <button class="comic-btn comic-btn-blue comic-btn-sm" @click="doEncode">{{ $tr('编码 encode') }}</button>
+          <button class="comic-btn comic-btn-yellow comic-btn-sm" @click="doDecode">{{ $tr('解码 decode') }}</button>
+          <button class="comic-btn comic-btn-sm" @click="parseQuery" :disabled="!input">{{ $tr('解析参数') }}</button>
+          <button class="comic-btn comic-btn-red comic-btn-sm" @click="clearAll">🧹 {{ $tr('清空') }}</button>
         </div>
 
-        <label class="font-black text-comic-ink text-lg">📤 结果</label>
+        <label class="font-black text-comic-ink text-lg">📤 {{ $tr('结果') }}</label>
         <textarea
           v-model="output"
           rows="5"
           readonly
           class="comic-input w-full font-mono text-sm bg-comic-paper"
-          placeholder="结果将显示在这里…"
+          :placeholder="$tr('结果将显示在这里…')"
         ></textarea>
         <div class="flex justify-end">
-          <button class="comic-btn comic-btn-red comic-btn-sm" :disabled="!output" @click="copy(output)">复制结果</button>
+          <button class="comic-btn comic-btn-red comic-btn-sm" :disabled="!output" @click="copy(output)">{{ $tr('复制结果') }}</button>
         </div>
 
         <div v-if="queryParams.length" class="border-t-3 border-comic-ink pt-4">
-          <div class="font-black text-comic-ink text-lg mb-2">🔍 Query 参数解析</div>
+          <div class="font-black text-comic-ink text-lg mb-2">🔍 {{ $tr('Query 参数解析') }}</div>
           <div class="space-y-2">
             <div
               v-for="(p, i) in queryParams"
@@ -62,6 +62,7 @@ import { ref } from 'vue'
 import DetailHeader from '../../Layout/DetailHeader.vue'
 import ToolDetail from '../../Layout/ToolDetail.vue'
 import { copyText } from '../../../utils/clipboard'
+import { translateLiteral } from '../../../i18n/literals'
 
 const input = ref('')
 const output = ref('')
@@ -71,7 +72,7 @@ function doEncode() {
   try {
     output.value = encodeURIComponent(input.value)
   } catch (e) {
-    output.value = '编码失败'
+    output.value = translateLiteral('编码失败')
   }
 }
 
@@ -79,7 +80,7 @@ function doDecode() {
   try {
     output.value = decodeURIComponent(input.value)
   } catch (e) {
-    output.value = '解码失败：包含非法转义序列'
+    output.value = translateLiteral('解码失败：包含非法转义序列')
   }
 }
 

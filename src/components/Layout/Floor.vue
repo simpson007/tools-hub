@@ -18,9 +18,15 @@
           <span class="font-black text-xs md:text-sm text-comic-ink tracking-wider">COMIC BOX @ 2026. ALL RIGHTS RESERVED.</span>
         </div>
         <div class="text-[10px] md:text-xs font-bold text-comic-ink/60 leading-relaxed max-w-sm text-center md:text-right">
-          采用美式超级英雄漫画风格精心打磨的创意工具箱 🪐 本地计算·无广告·100%私密安全
+          {{ t('footer.tagline') }}
         </div>
       </div>
     </div>
   </footer>
 </template>
+
+<script setup lang="ts">
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+</script>

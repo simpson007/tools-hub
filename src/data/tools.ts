@@ -101,7 +101,7 @@ export const tools: ToolItem[] = [
   {
     key: 'image-compress',
     title: '图片压缩',
-    desc: '本地完成的图片压缩，支持设定压缩比例和最大宽高，无损画质。',
+    desc: '智能优化图片体积，支持设定压缩比例和最大宽高，保持清晰画质。',
     icon: toolIconUrl('image', 'image-compress'),
     category: 'image',
     component: () => import('@/components/Tools/image/ImageCompress.vue'),
@@ -118,7 +118,7 @@ export const tools: ToolItem[] = [
   {
     key: 'image-base64',
     title: '图片Base64互转',
-    desc: '将本地图片转换为 Base64 编码或将 Base64 数据还原为图片。',
+    desc: '图片文件与 Base64 字符串双向转换，方便前端与代码嵌入。',
     icon: toolIconUrl('image', 'image-base64'),
     category: 'image',
     component: () => import('@/components/Tools/image/ImageBase64.vue'),
@@ -163,7 +163,7 @@ export const tools: ToolItem[] = [
   {
     key: 'qr-scan',
     title: '二维码扫描',
-    desc: '上传本地二维码图片或开启摄像头实时扫描解析其中的文本内容。',
+    desc: '读取二维码图片或开启摄像头扫描，实时解析文本与链接内容。',
     icon: toolIconUrl('life', 'qr-scan'),
     category: 'life',
     component: () => import('@/components/Tools/life/QrScan.vue'),

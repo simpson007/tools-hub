@@ -39,24 +39,24 @@ async function copyRes() { await copyText(String(diffDays.value)) }
     <DetailHeader title="日期计算器" icon="📅" badge="生活" category="生活实用" />
 
     <div class="comic-paper p-4 rounded-2xl">
-      <label class="comic-label">起始日期</label>
+      <label class="comic-label">{{ $tr('起始日期') }}</label>
       <input type="date" v-model="d1" class="comic-input w-48" />
 
       <div class="mt-4">
-        <label class="comic-label">结束日期</label>
+        <label class="comic-label">{{ $tr('结束日期') }}</label>
         <input type="date" v-model="d2" class="comic-input w-48" />
         <div class="comic-stat-box mt-3 comic-btn-blue text-white">
-          相差 {{ diffDays }} 天
+          {{ $tr('相差') }} {{ diffDays }} {{ $tr('天') }}
         </div>
-        <button class="comic-btn comic-btn-sm mt-3 comic-btn-green" @click="copyRes">📋 复制天数</button>
+        <button class="comic-btn comic-btn-sm mt-3 comic-btn-green" @click="copyRes">📋 {{ $tr('复制天数') }}</button>
       </div>
 
       <hr class="my-5 border-2 border-black" />
 
-      <label class="comic-label">从起始日期推算</label>
+      <label class="comic-label">{{ $tr('从起始日期推算') }}</label>
       <div class="flex items-center gap-2">
         <input type="number" v-model.number="addDays" class="comic-input w-28" />
-        <span class="font-black">天后 →</span>
+        <span class="font-black">{{ $tr('天后 →') }}</span>
         <span class="comic-stat-box comic-btn-yellow" style="background:var(--comic-yellow)">{{ targetDate }}</span>
       </div>
     </div>

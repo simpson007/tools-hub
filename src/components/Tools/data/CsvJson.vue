@@ -3,6 +3,7 @@ import { ref, computed } from 'vue'
 import DetailHeader from '../../Layout/DetailHeader.vue'
 import ToolDetail from '../../Layout/ToolDetail.vue'
 import { copyText } from '../../../utils/clipboard'
+import { translateLiteral } from '../../../i18n/literals'
 
 const mode = ref<'csv2json' | 'json2csv'>('csv2json')
 const csvInput = ref('name,age,city\nAlice,30,Beijing\nBob,25,Shanghai')
@@ -38,7 +39,7 @@ function csvToJson() {
   error.value = ''
   try {
     const rows = parseCsv(csvInput.value)
-    if (!rows.length) throw new Error('空数据')
+    if (!rows.length) throw new Error(translateLiteral('空数据'))
     const [header, ...body] = rows
     const arr = body.map(r => {
       const obj: Record<string, string> = {}
@@ -55,8 +56,8 @@ function jsonToCsv() {
   error.value = ''
   try {
     const data = JSON.parse(jsonInput.value)
-    if (!Array.isArray(data)) throw new Error('JSON 顶层必须是数组')
-    if (!data.length) throw new Error('数组为空')
+    if (!Array.isArray(data)) throw new Error(translateLiteral('JSON 顶层必须是数组'))
+    if (!data.length) throw new Error(translateLiteral('数组为空'))
     const headers = Array.from(new Set(data.flatMap(o => Object.keys(o))))
     const esc = (v: any) => {
       const s = v == null ? '' : String(v)
@@ -66,7 +67,7 @@ function jsonToCsv() {
     for (const o of data) lines.push(headers.map(h => esc(o[h])).join(','))
     output.value = lines.join('\n')
   } catch (e) {
-    error.value = 'JSON 解析失败：' + (e as Error).message
+    error.value = translateLiteral('JSON 解析失败：') + (e as Error).message
   }
 }
 
@@ -85,17 +86,17 @@ async function copyOut() { await copyText(output.value) }
         <button class="comic-btn comic-btn-sm" :class="{ 'comic-btn-active': mode === 'json2csv' }" @click="mode = 'json2csv'">JSON → CSV</button>
       </div>
 
-      <label class="comic-label">{{ mode === 'csv2json' ? 'CSV 输入' : 'JSON 输入（数组）' }}</label>
+      <label class="comic-label">{{ mode === 'csv2json' ? $tr('CSV 输入') : $tr('JSON 输入（数组）') }}</label>
       <textarea v-if="mode === 'csv2json'" v-model="csvInput" class="comic-input h-40 comic-monospace text-sm" />
       <textarea v-else v-model="jsonInput" class="comic-input h-40 comic-monospace text-sm" placeholder='[{"name":"Alice","age":30}]' />
 
       <div v-if="error" class="comic-bubble comic-bubble-red mt-2">{{ error }}</div>
 
-      <button class="comic-btn comic-btn-sm mt-3" @click="run">🔄 转换</button>
+      <button class="comic-btn comic-btn-sm mt-3" @click="run">🔄 {{ $tr('转换') }}</button>
 
-      <label class="comic-label mt-3">输出</label>
+      <label class="comic-label mt-3">{{ $tr('输出') }}</label>
       <textarea :value="output" class="comic-input h-40 bg-yellow-50 comic-monospace text-sm" readonly />
-      <button class="comic-btn comic-btn-sm mt-3 comic-btn-blue" :disabled="!output" @click="copyOut">📋 复制结果</button>
+      <button class="comic-btn comic-btn-sm mt-3 comic-btn-blue" :disabled="!output" @click="copyOut">📋 {{ $tr('复制结果') }}</button>
     </div>
 
     <ToolDetail title="描述">

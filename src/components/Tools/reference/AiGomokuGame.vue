@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
-import { ElText } from 'element-plus'
-import 'element-plus/es/components/text/style/css'
+import { useI18n } from 'vue-i18n'
 import DetailHeader from '../../Layout/DetailHeader.vue'
 import ToolDetail from '../../Layout/ToolDetail.vue'
+import { translateLiteral } from '../../../i18n/literals'
 
 /* ========== 基本配置 ========== */
 const info = reactive({ title: "AI五子棋" })
+const { locale } = useI18n()
 
 const boardSize = 15
 const cellSize = 40
@@ -364,13 +365,13 @@ const getCellClass = (row: number, col: number) => {
 
 const getStatusText = () => {
   if (gameState.gameOver) {
-    if (gameState.winner === 0) return '游戏结束，平局！'
-    if (gameState.winner === 1) return '恭喜！你赢了！'
-    if (gameState.winner === 2) return 'AI赢了！再试一次吧！'
+    if (gameState.winner === 0) return translateLiteral('游戏结束，平局！')
+    if (gameState.winner === 1) return translateLiteral('恭喜！你赢了！')
+    if (gameState.winner === 2) return translateLiteral('AI赢了！再试一次吧！')
   }
-  if (aiThinking.value) return 'AI正在思考...'
-  if (gameState.currentPlayer === 1) return '轮到你了（黑子）'
-  return '轮到AI（白子）'
+  if (aiThinking.value) return translateLiteral('AI正在思考...')
+  if (gameState.currentPlayer === 1) return translateLiteral('轮到你了（黑子）')
+  return translateLiteral('轮到AI（白子）')
 }
 </script>
 
@@ -389,7 +390,7 @@ const getStatusText = () => {
             @click="resetGame" 
             class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition-colors"
           >
-            重新开始
+            {{ $tr('重新开始') }}
           </button>
         </div>
 
@@ -453,8 +454,8 @@ const getStatusText = () => {
 
         <!-- 游戏说明 -->
         <div class="mt-6 text-center text-gray-600">
-          <p>点击棋盘落子，与AI对战五子棋！</p>
-          <p>黑子先手，先连成五子者获胜。</p>
+          <p>{{ $tr('点击棋盘落子，与AI对战五子棋！') }}</p>
+          <p>{{ $tr('黑子先手，先连成五子者获胜。') }}</p>
         </div>
       </div>
     </div>
@@ -467,7 +468,7 @@ const getStatusText = () => {
     </ToolDetail>
 
     <!-- AI算法说明 -->
-    <ToolDetail title="AI算法原理">
+    <ToolDetail v-if="locale === 'zh-CN'" title="AI算法原理">
       <div class="space-y-4">
         <div>
           <h4 class="font-semibold text-lg mb-2">算法架构</h4>

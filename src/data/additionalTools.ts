@@ -41,12 +41,13 @@ const dedicated: Record<string, () => Promise<any>> = {
   'minesweeper': () => import('../components/Tools/reference/MinesweeperGame.vue'),
   'number-memory': () => import('../components/Tools/reference/NumberMemoryGame.vue'),
   'ai-gomoku': () => import('../components/Tools/reference/AiGomokuGame.vue'),
+  'number-puzzle': () => import('../components/Tools/reference/KlotskiGame.vue'),
 }
 
 const makeTools = (category: string, rows: ToolRow[]): ToolItem[] => rows.map(([key, title, desc]) => ({
   key,
   title,
-  desc: desc || `${title}，数据默认仅在浏览器本地处理。`,
+  desc: desc || `轻松高效的${title}工具。`,
   icon: toolIconUrl(category, key),
   category,
   component: dedicated[key] || universal,
@@ -96,7 +97,7 @@ const chart: ToolRow[] = [
 
 const fun: ToolRow[] = [
   ['snake-ref', '贪吃蛇'], ['memory-game', '记忆力翻牌'], ['tetris', '俄罗斯方块'], ['whack-a-mole', '打地鼠'],
-  ['game-2048', '2048'], ['minesweeper', '扫雷'], ['number-puzzle', '数字华容道'], ['sudoku-ref', '数独游戏'],
+  ['game-2048', '2048'], ['minesweeper', '扫雷'], ['number-puzzle', '三国华容道', '经典三国曹操逃出华容道解谜益智游戏。'], ['sudoku-ref', '数独游戏'],
   ['ai-gomoku', 'AI五子棋'], ['gomoku-online', '双人对战五子棋'], ['guess-number', '猜数字游戏'],
   ['number-memory', '数字序号记忆'], ['hundred-billion', '假如你有100亿'], ['temp-chat', '临时聊天室'],
   ['flip-clock', '翻页时钟'], ['led-display', 'LED 显示屏'], ['confession-wall', '匿名告白墙'],

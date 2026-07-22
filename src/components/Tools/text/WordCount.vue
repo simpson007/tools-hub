@@ -6,8 +6,8 @@
       <div class="absolute inset-0 comic-dots-pattern opacity-5 pointer-events-none"></div>
       <div class="relative z-10 space-y-4">
         <div class="flex items-center justify-between flex-wrap gap-2">
-          <label class="font-black text-comic-ink text-lg">✍️ 输入要统计的文本</label>
-          <button class="comic-btn comic-btn-sm" @click="fillExample">填充示例</button>
+          <label class="font-black text-comic-ink text-lg">✍️ {{ $tr('输入要统计的文本') }}</label>
+          <button class="comic-btn comic-btn-sm" @click="fillExample">{{ $tr('填充示例') }}</button>
         </div>
 
         <textarea
@@ -15,47 +15,47 @@
           @input="count"
           rows="10"
           class="comic-input w-full font-bold"
-          placeholder="在此粘贴或输入文本…"
+          :placeholder="$tr('在此粘贴或输入文本…')"
         ></textarea>
 
         <!-- 统计卡片：漫画分格 -->
         <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
           <div class="comic-stat-box bg-comic-yellow">
             <div class="text-2xl md:text-3xl font-black text-comic-ink">{{ stats.total }}</div>
-            <div class="text-xs font-extrabold text-comic-ink/70 mt-1">总字符</div>
+            <div class="text-xs font-extrabold text-comic-ink/70 mt-1">{{ $tr('总字符') }}</div>
           </div>
           <div class="comic-stat-box bg-comic-blue text-white">
             <div class="text-2xl md:text-3xl font-black">{{ stats.chinese }}</div>
-            <div class="text-xs font-extrabold mt-1 opacity-90">汉字</div>
+            <div class="text-xs font-extrabold mt-1 opacity-90">{{ $tr('汉字') }}</div>
           </div>
           <div class="comic-stat-box bg-comic-red text-white">
             <div class="text-2xl md:text-3xl font-black">{{ stats.letter }}</div>
-            <div class="text-xs font-extrabold mt-1 opacity-90">字母</div>
+            <div class="text-xs font-extrabold mt-1 opacity-90">{{ $tr('字母') }}</div>
           </div>
           <div class="comic-stat-box bg-white">
             <div class="text-2xl md:text-3xl font-black text-comic-ink">{{ stats.number }}</div>
-            <div class="text-xs font-extrabold text-comic-ink/70 mt-1">数字</div>
+            <div class="text-xs font-extrabold text-comic-ink/70 mt-1">{{ $tr('数字') }}</div>
           </div>
           <div class="comic-stat-box bg-white">
             <div class="text-2xl md:text-3xl font-black text-comic-ink">{{ stats.punctHalf }}</div>
-            <div class="text-xs font-extrabold text-comic-ink/70 mt-1">半角标点</div>
+            <div class="text-xs font-extrabold text-comic-ink/70 mt-1">{{ $tr('半角标点') }}</div>
           </div>
           <div class="comic-stat-box bg-white">
             <div class="text-2xl md:text-3xl font-black text-comic-ink">{{ stats.punctFull }}</div>
-            <div class="text-xs font-extrabold text-comic-ink/70 mt-1">全角标点</div>
+            <div class="text-xs font-extrabold text-comic-ink/70 mt-1">{{ $tr('全角标点') }}</div>
           </div>
           <div class="comic-stat-box bg-white">
             <div class="text-2xl md:text-3xl font-black text-comic-ink">{{ stats.space }}</div>
-            <div class="text-xs font-extrabold text-comic-ink/70 mt-1">空白字符</div>
+            <div class="text-xs font-extrabold text-comic-ink/70 mt-1">{{ $tr('空白字符') }}</div>
           </div>
           <div class="comic-stat-box bg-comic-ink text-white">
             <div class="text-2xl md:text-3xl font-black">{{ stats.noSpace }}</div>
-            <div class="text-xs font-extrabold mt-1 opacity-90">非空白字符</div>
+            <div class="text-xs font-extrabold mt-1 opacity-90">{{ $tr('非空白字符') }}</div>
           </div>
         </div>
 
         <div class="flex justify-end">
-          <button class="comic-btn comic-btn-red comic-btn-sm" @click="clearAll">🧹 清空</button>
+          <button class="comic-btn comic-btn-red comic-btn-sm" @click="clearAll">🧹 {{ $tr('清空') }}</button>
         </div>
       </div>
     </div>

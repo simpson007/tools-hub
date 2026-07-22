@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import DetailHeader from '../../Layout/DetailHeader.vue'
 import ToolDetail from '../../Layout/ToolDetail.vue'
 import { copyText } from '../../../utils/clipboard'
+import { translateLiteral } from '../../../i18n/literals'
 
 const mode = ref<'toB64' | 'toImg'>('toB64')
 const file = ref<File | null>(null)
@@ -26,7 +27,7 @@ function onPick(e: Event) {
 function decode() {
   error.value = ''
   const raw = base64.value.trim()
-  if (!raw) { error.value = '请输入 Base64 数据'; return }
+  if (!raw) { error.value = translateLiteral('请输入 Base64 数据'); return }
   const comma = raw.indexOf(',')
   const data = comma >= 0 ? raw.slice(comma + 1) : raw
   try {
@@ -39,7 +40,7 @@ function decode() {
     if (imgUrl.value) URL.revokeObjectURL(imgUrl.value)
     imgUrl.value = URL.createObjectURL(blob)
   } catch (e) {
-    error.value = 'Base64 解码失败：' + (e as Error).message
+    error.value = translateLiteral('Base64 解码失败：') + (e as Error).message
   }
 }
 
@@ -68,29 +69,29 @@ async function copyB64() { await copyText(base64.value) }
 
     <div class="comic-paper p-4 rounded-2xl">
       <div class="flex gap-2 mb-3">
-        <button class="comic-btn comic-btn-sm" :class="{ 'comic-btn-active': mode === 'toB64' }" @click="mode = 'toB64'">图 → Base64</button>
-        <button class="comic-btn comic-btn-sm" :class="{ 'comic-btn-active': mode === 'toImg' }" @click="mode = 'toImg'">Base64 → 图</button>
+        <button class="comic-btn comic-btn-sm" :class="{ 'comic-btn-active': mode === 'toB64' }" @click="mode = 'toB64'">{{ $tr('图 → Base64') }}</button>
+        <button class="comic-btn comic-btn-sm" :class="{ 'comic-btn-active': mode === 'toImg' }" @click="mode = 'toImg'">{{ $tr('Base64 → 图') }}</button>
       </div>
 
       <!-- 图转Base64 -->
       <template v-if="mode === 'toB64'">
-        <label class="comic-label">选择图片</label>
+        <label class="comic-label">{{ $tr('选择图片') }}</label>
         <input type="file" accept="image/*" class="comic-input" @change="onPick" />
-        <label class="comic-label mt-3">Base64 结果</label>
+        <label class="comic-label mt-3">{{ $tr('Base64 结果') }}</label>
         <textarea :value="base64" class="comic-input h-40 comic-monospace text-xs" readonly
-          placeholder="选择图片后自动生成 data:image/... 编码" />
-        <button class="comic-btn comic-btn-sm mt-3" :disabled="!base64" @click="copyB64">📋 复制</button>
+          :placeholder="$tr('选择图片后自动生成 data:image/... 编码')" />
+        <button class="comic-btn comic-btn-sm mt-3" :disabled="!base64" @click="copyB64">📋 {{ $tr('复制') }}</button>
       </template>
 
       <!-- Base64转图 -->
       <template v-else>
-        <label class="comic-label">粘贴图片 Base64（可带 data:image/... 前缀）</label>
+        <label class="comic-label">{{ $tr('粘贴图片 Base64（可带 data:image/... 前缀）') }}</label>
         <textarea v-model="base64" class="comic-input h-40 comic-monospace text-xs"
           placeholder="iVBORw0KGgoAAAANSUhEUg..." />
         <div v-if="error" class="comic-bubble comic-bubble-red mt-2">{{ error }}</div>
         <div class="flex gap-3 mt-3">
-          <button class="comic-btn comic-btn-sm" @click="decode">🔍 解码预览</button>
-          <button class="comic-btn comic-btn-sm comic-btn-green" v-if="imgUrl" @click="download">💾 下载</button>
+          <button class="comic-btn comic-btn-sm" @click="decode">🔍 {{ $tr('解码预览') }}</button>
+          <button class="comic-btn comic-btn-sm comic-btn-green" v-if="imgUrl" @click="download">💾 {{ $tr('下载') }}</button>
         </div>
         <img v-if="imgUrl" :src="imgUrl" class="max-h-48 rounded border-2 border-black mx-auto block mt-3" />
       </template>

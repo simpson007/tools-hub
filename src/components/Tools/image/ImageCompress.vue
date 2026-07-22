@@ -2,6 +2,7 @@
 import { ref, computed } from 'vue'
 import DetailHeader from '../../Layout/DetailHeader.vue'
 import ToolDetail from '../../Layout/ToolDetail.vue'
+import { translateLiteral } from '../../../i18n/literals'
 
 const file = ref<File | null>(null)
 const previewUrl = ref('')
@@ -49,7 +50,7 @@ async function compress() {
     const blob = await new Promise<Blob | null>((res) =>
       canvas.toBlob(res, 'image/jpeg', quality.value)
     )
-    if (!blob) throw new Error('压缩失败')
+    if (!blob) throw new Error(translateLiteral('压缩失败'))
     compressedSize.value = blob.size
     compressedUrl.value = URL.createObjectURL(blob)
   } catch (e) {
@@ -87,19 +88,19 @@ const savedPct = computed(() => {
     <DetailHeader title="图片压缩" icon="🗜️" badge="图片" category="图片工具" />
 
     <div class="comic-paper p-4 rounded-2xl">
-      <label class="comic-label">选择图片</label>
+      <label class="comic-label">{{ $tr('选择图片') }}</label>
       <input type="file" accept="image/*" class="comic-input" @change="onPick" />
 
       <div v-if="previewUrl" class="mt-3">
         <img :src="previewUrl" class="max-h-48 rounded border-2 border-black mx-auto block" />
-        <div class="comic-stat-box mt-2">原图 {{ formatBytes(originalSize) }}</div>
+        <div class="comic-stat-box mt-2">{{ $tr('原图') }} {{ formatBytes(originalSize) }}</div>
       </div>
 
       <div class="flex gap-4 mt-3 flex-wrap items-center">
-        <label class="comic-check">质量 {{ Math.round(quality * 100) }}%
+        <label class="comic-check">{{ $tr('质量') }} {{ Math.round(quality * 100) }}%
           <input type="range" min="0.1" max="1" step="0.05" v-model.number="quality" class="ml-2" />
         </label>
-        <label class="comic-check">最大宽度
+        <label class="comic-check">{{ $tr('最大宽度') }}
           <input type="number" v-model.number="maxWidth" class="comic-input w-24 ml-2" />
         </label>
       </div>
@@ -108,15 +109,15 @@ const savedPct = computed(() => {
 
       <div class="flex gap-3 mt-3">
         <button class="comic-btn comic-btn-sm" :disabled="!file || busy" @click="compress">
-          {{ busy ? '压缩中…' : '🚀 开始压缩' }}
+          {{ busy ? $tr('压缩中…') : `🚀 ${$tr('开始压缩')}` }}
         </button>
-        <button class="comic-btn comic-btn-sm comic-btn-green" v-if="compressedUrl" @click="download">💾 下载</button>
+        <button class="comic-btn comic-btn-sm comic-btn-green" v-if="compressedUrl" @click="download">💾 {{ $tr('下载') }}</button>
       </div>
 
       <div v-if="compressedUrl" class="mt-3">
         <img :src="compressedUrl" class="max-h-48 rounded border-2 border-black mx-auto block" />
         <div class="comic-stat-box mt-2 comic-btn-blue text-white">
-          压缩后 {{ formatBytes(compressedSize) }} · 节省 {{ savedPct }}%
+          {{ $tr('压缩后') }} {{ formatBytes(compressedSize) }} · {{ $tr('节省') }} {{ savedPct }}%
         </div>
       </div>
     </div>

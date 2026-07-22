@@ -5,18 +5,18 @@
     <div class="comic-panel bg-white p-6 md:p-8 space-y-5 relative overflow-hidden">
       <div class="absolute inset-0 comic-dots-pattern opacity-5 pointer-events-none"></div>
       <div class="relative z-10 space-y-4">
-        <label class="font-black text-comic-ink text-lg">⌨️ 输入要计算的文本</label>
+        <label class="font-black text-comic-ink text-lg">⌨️ {{ $tr('输入要计算的文本') }}</label>
         <textarea
           v-model="input"
           @input="calcAll"
           rows="6"
           class="comic-input w-full font-mono text-sm"
-          placeholder="输入任意文本，自动计算下方哈希值…"
+          :placeholder="$tr('输入任意文本，自动计算下方哈希值…')"
         ></textarea>
 
         <div class="flex flex-wrap gap-2">
-          <button class="comic-btn comic-btn-sm" @click="fillExample">填充示例</button>
-          <button class="comic-btn comic-btn-red comic-btn-sm" @click="clearAll">🧹 清空</button>
+          <button class="comic-btn comic-btn-sm" @click="fillExample">{{ $tr('填充示例') }}</button>
+          <button class="comic-btn comic-btn-red comic-btn-sm" @click="clearAll">🧹 {{ $tr('清空') }}</button>
         </div>
 
         <div class="space-y-3">
@@ -31,7 +31,7 @@
               class="comic-btn comic-btn-sm comic-btn-blue flex-shrink-0"
               :disabled="!row.value"
               @click="copy(row.value)"
-            >复制</button>
+            >{{ $tr('复制') }}</button>
           </div>
         </div>
       </div>

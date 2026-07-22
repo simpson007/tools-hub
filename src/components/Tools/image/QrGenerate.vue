@@ -42,20 +42,20 @@ async function copyB64() { await copyText(dataUrl.value) }
     <DetailHeader title="二维码生成" icon="🏁" badge="图片" category="图片工具" />
 
     <div class="comic-paper p-4 rounded-2xl">
-      <label class="comic-label">内容（网址 / 文本 / WiFi）</label>
+      <label class="comic-label">{{ $tr('内容（网址 / 文本 / WiFi）') }}</label>
       <textarea v-model="text" class="comic-input h-24" placeholder="https://..." />
 
       <div class="flex gap-4 mt-3 flex-wrap items-center">
-        <label class="comic-check">前景
+        <label class="comic-check">{{ $tr('前景') }}
           <input type="color" v-model="fg" class="ml-2 w-10 h-8 border-2 border-black" />
         </label>
-        <label class="comic-check">背景
+        <label class="comic-check">{{ $tr('背景') }}
           <input type="color" v-model="bg" class="ml-2 w-10 h-8 border-2 border-black" />
         </label>
-        <label class="comic-check">尺寸 {{ size }}
+        <label class="comic-check">{{ $tr('尺寸') }} {{ size }}
           <input type="range" min="160" max="640" step="20" v-model.number="size" class="ml-2" />
         </label>
-        <label class="comic-check">边距 {{ margin }}
+        <label class="comic-check">{{ $tr('边距') }} {{ margin }}
           <input type="number" min="0" max="8" v-model.number="margin" class="comic-input w-16 ml-2" />
         </label>
       </div>
@@ -65,8 +65,8 @@ async function copyB64() { await copyText(dataUrl.value) }
       <div class="mt-4 flex flex-col items-center">
         <img v-if="dataUrl" :src="dataUrl" class="w-56 h-56 border-4 border-black rounded bg-white" />
         <div v-if="dataUrl" class="flex gap-3 mt-3">
-          <button class="comic-btn comic-btn-sm" @click="download">💾 下载PNG</button>
-          <button class="comic-btn comic-btn-sm comic-btn-blue" @click="copyB64">📋 复制编码</button>
+          <button class="comic-btn comic-btn-sm" @click="download">💾 {{ $tr('下载PNG') }}</button>
+          <button class="comic-btn comic-btn-sm comic-btn-blue" @click="copyB64">📋 {{ $tr('复制编码') }}</button>
         </div>
       </div>
     </div>

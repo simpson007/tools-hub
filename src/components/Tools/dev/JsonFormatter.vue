@@ -6,11 +6,11 @@
       <div class="absolute inset-0 comic-dots-pattern opacity-5 pointer-events-none"></div>
       <div class="relative z-10 space-y-4">
         <div class="flex items-center justify-between flex-wrap gap-2">
-          <label class="font-black text-comic-ink text-lg">📝 输入 JSON</label>
+          <label class="font-black text-comic-ink text-lg">📝 {{ $tr('输入 JSON') }}</label>
           <div class="flex gap-2">
-            <button class="comic-btn comic-btn-sm" @click="format">美化</button>
-            <button class="comic-btn comic-btn-sm" @click="minify">压缩</button>
-            <button class="comic-btn comic-btn-red comic-btn-sm" @click="clearAll">🧹 清空</button>
+            <button class="comic-btn comic-btn-sm" @click="format">{{ $tr('美化') }}</button>
+            <button class="comic-btn comic-btn-sm" @click="minify">{{ $tr('压缩') }}</button>
+            <button class="comic-btn comic-btn-red comic-btn-sm" @click="clearAll">🧹 {{ $tr('清空') }}</button>
           </div>
         </div>
         <textarea
@@ -18,7 +18,7 @@
           @input="validate"
           rows="10"
           class="comic-input w-full font-mono text-sm"
-          placeholder='{"name":"漫画工具箱","tools":["json","base64"]}'
+          :placeholder='$tr(`{"name":"漫画工具箱","tools":["json","base64"]}`)'
         ></textarea>
 
         <!-- 校验状态气泡 -->
@@ -27,21 +27,21 @@
             class="font-black px-3 py-1 border-3 border-comic-ink rounded-full text-sm"
             :class="statusOk ? 'bg-comic-yellow text-comic-ink' : 'bg-comic-red text-white'"
           >
-            {{ statusOk ? '✓ 合法 JSON' : '✗ 解析错误' }}
+            {{ statusOk ? `✓ ${$tr('合法 JSON')}` : `✗ ${$tr('解析错误')}` }}
           </span>
           <span v-if="!statusOk" class="font-bold text-comic-red text-sm">{{ errorMsg }}</span>
         </div>
 
         <div class="flex items-center justify-between flex-wrap gap-2">
-          <label class="font-black text-comic-ink text-lg">📤 结果</label>
-          <button class="comic-btn comic-btn-red comic-btn-sm" :disabled="!output" @click="copy(output)">复制</button>
+          <label class="font-black text-comic-ink text-lg">📤 {{ $tr('结果') }}</label>
+          <button class="comic-btn comic-btn-red comic-btn-sm" :disabled="!output" @click="copy(output)">{{ $tr('复制') }}</button>
         </div>
         <textarea
           v-model="output"
           rows="10"
           readonly
           class="comic-input w-full font-mono text-sm bg-comic-paper"
-          placeholder="格式化结果将显示在这里…"
+          :placeholder="$tr('格式化结果将显示在这里…')"
         ></textarea>
       </div>
     </div>
@@ -59,6 +59,7 @@ import { ref } from 'vue'
 import DetailHeader from '../../Layout/DetailHeader.vue'
 import ToolDetail from '../../Layout/ToolDetail.vue'
 import { copyText } from '../../../utils/clipboard'
+import { translateLiteral } from '../../../i18n/literals'
 
 const input = ref('')
 const output = ref('')
@@ -80,7 +81,7 @@ function validate() {
   } catch (e: any) {
     status.value = true
     statusOk.value = false
-    errorMsg.value = e.message || '未知错误'
+    errorMsg.value = e.message || translateLiteral('未知错误')
   }
 }
 
@@ -93,7 +94,7 @@ function format() {
   } catch (e: any) {
     status.value = true
     statusOk.value = false
-    errorMsg.value = e.message || '未知错误'
+    errorMsg.value = e.message || translateLiteral('未知错误')
   }
 }
 
@@ -106,7 +107,7 @@ function minify() {
   } catch (e: any) {
     status.value = true
     statusOk.value = false
-    errorMsg.value = e.message || '未知错误'
+    errorMsg.value = e.message || translateLiteral('未知错误')
   }
 }
 

@@ -69,20 +69,20 @@ onUnmounted(() => { if (timer) clearInterval(timer) })
 
     <div class="comic-paper p-4 rounded-2xl flex flex-col items-center">
       <div class="comic-bubble mb-3" :class="mode === 'work' ? 'comic-bubble-red' : ''">
-        {{ mode === 'work' ? '🍅 专注工作中' : '☕ 休息一下' }}
+        {{ mode === 'work' ? `🍅 ${$tr('专注工作中')}` : `☕ ${$tr('休息一下')}` }}
       </div>
 
       <div class="comic-title-hero-cn text-6xl my-4" style="-webkit-text-stroke: 3px #000;">
         {{ mm() }}:{{ ss() }}
       </div>
 
-      <div class="comic-stat-box comic-btn-blue text-white">第 {{ round }} 个番茄</div>
+      <div class="comic-stat-box comic-btn-blue text-white">{{ $tr('第') }} {{ round }} {{ $tr('个番茄') }}</div>
 
       <div class="flex gap-3 mt-5">
-        <button class="comic-btn comic-btn-sm comic-btn-green" v-if="!running" @click="start">▶ 开始</button>
-        <button class="comic-btn comic-btn-sm comic-btn-red" v-else @click="pause">⏸ 暂停</button>
-        <button class="comic-btn comic-btn-sm" @click="skip">⏭ 跳过</button>
-        <button class="comic-btn comic-btn-sm" @click="reset">🔄 重置</button>
+        <button class="comic-btn comic-btn-sm comic-btn-green" v-if="!running" @click="start">▶ {{ $tr('开始') }}</button>
+        <button class="comic-btn comic-btn-sm comic-btn-red" v-else @click="pause">⏸ {{ $tr('暂停') }}</button>
+        <button class="comic-btn comic-btn-sm" @click="skip">⏭ {{ $tr('跳过') }}</button>
+        <button class="comic-btn comic-btn-sm" @click="reset">🔄 {{ $tr('重置') }}</button>
       </div>
     </div>
 

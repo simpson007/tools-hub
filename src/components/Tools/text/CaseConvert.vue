@@ -5,35 +5,35 @@
     <div class="comic-panel bg-white p-6 md:p-8 space-y-5 relative overflow-hidden">
       <div class="absolute inset-0 comic-dots-pattern opacity-5 pointer-events-none"></div>
       <div class="relative z-10 space-y-4">
-        <label class="font-black text-comic-ink text-lg">🔤 输入英文文本</label>
+        <label class="font-black text-comic-ink text-lg">🔤 {{ $tr('输入英文文本') }}</label>
         <textarea
           v-model="input"
           rows="5"
           class="comic-input w-full font-mono text-sm"
-          placeholder="输入要转换的英文，例如 Hello World"
+          :placeholder="$tr('输入要转换的英文，例如 Hello World')"
         ></textarea>
 
         <div class="flex flex-wrap gap-2">
-          <button class="comic-btn comic-btn-blue comic-btn-sm" @click="apply('upper')">大写 ABC</button>
-          <button class="comic-btn comic-btn-yellow comic-btn-sm" @click="apply('lower')">小写 abc</button>
-          <button class="comic-btn comic-btn-sm" @click="apply('title')">首字母大写 Abc</button>
-          <button class="comic-btn comic-btn-sm" @click="apply('camel')">驼峰 camelCase</button>
-          <button class="comic-btn comic-btn-sm" @click="apply('pascal')">帕斯卡 PascalCase</button>
-          <button class="comic-btn comic-btn-sm" @click="apply('snake')">下划线 snake_case</button>
-          <button class="comic-btn comic-btn-sm" @click="apply('kebab')">短横 kebab-case</button>
-          <button class="comic-btn comic-btn-red comic-btn-sm" @click="clearAll">🧹 清空</button>
+          <button class="comic-btn comic-btn-blue comic-btn-sm" @click="apply('upper')">{{ $tr('大写 ABC') }}</button>
+          <button class="comic-btn comic-btn-yellow comic-btn-sm" @click="apply('lower')">{{ $tr('小写 abc') }}</button>
+          <button class="comic-btn comic-btn-sm" @click="apply('title')">{{ $tr('首字母大写 Abc') }}</button>
+          <button class="comic-btn comic-btn-sm" @click="apply('camel')">{{ $tr('驼峰 camelCase') }}</button>
+          <button class="comic-btn comic-btn-sm" @click="apply('pascal')">{{ $tr('帕斯卡 PascalCase') }}</button>
+          <button class="comic-btn comic-btn-sm" @click="apply('snake')">{{ $tr('下划线 snake_case') }}</button>
+          <button class="comic-btn comic-btn-sm" @click="apply('kebab')">{{ $tr('短横 kebab-case') }}</button>
+          <button class="comic-btn comic-btn-red comic-btn-sm" @click="clearAll">🧹 {{ $tr('清空') }}</button>
         </div>
 
-        <label class="block pt-3 font-black text-comic-ink text-lg">📤 转换结果</label>
+        <label class="block pt-3 font-black text-comic-ink text-lg">📤 {{ $tr('转换结果') }}</label>
         <textarea
           v-model="output"
           rows="5"
           readonly
           class="comic-input w-full font-mono text-sm bg-comic-paper"
-          placeholder="转换结果将显示在这里…"
+          :placeholder="$tr('转换结果将显示在这里…')"
         ></textarea>
         <div class="flex justify-end">
-          <button class="comic-btn comic-btn-red comic-btn-sm" :disabled="!output" @click="copy(output)">复制结果</button>
+          <button class="comic-btn comic-btn-red comic-btn-sm" :disabled="!output" @click="copy(output)">{{ $tr('复制结果') }}</button>
         </div>
       </div>
     </div>

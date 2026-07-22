@@ -10,7 +10,7 @@
       
       <div class="relative z-10 max-w-xl space-y-3">
         <div class="inline-block bg-comic-red text-white font-black text-xs px-3 py-1 border-2 border-comic-ink rounded shadow-comic-sm uppercase tracking-wide -skew-x-6">
-          🎉 极客与创意
+          {{ t('home.kicker') }}
         </div>
         <div class="flex items-center gap-3">
           <div class="comic-sound-effect select-none filter drop-shadow-[2px_2px_0px_#000000]">POW!</div>
@@ -19,22 +19,22 @@
           </h1>
         </div>
         <p class="font-extrabold text-sm md:text-base text-comic-ink leading-relaxed pt-1">
-          这里是一个完全运行在浏览器本地、没有任何广告与后台收集的创意工具箱。采用杰克·科比时代的复古超级英雄漫画风格打造。
+          {{ t('home.intro') }}
         </p>
       </div>
 
       <!-- 漫画助理发声气泡 -->
       <div class="relative z-10 flex-shrink-0 flex items-center gap-4">
-        <ComicBubble direction="left" class="max-w-xs">
+        <ComicBubble direction="right" class="max-w-xs">
           <p class="text-xs font-bold leading-normal">
-            “所有的工具都在浏览器本地运行，数据不会上传服务器，100%安全放心使用！”
+            {{ t('home.privacyBubble') }}
           </p>
         </ComicBubble>
         <div class="hidden md:flex flex-col items-center">
           <div class="w-16 h-16 rounded-full border-3 border-comic-ink bg-white flex items-center justify-center shadow-comic-sm overflow-hidden">
             <img :src="brandIcons.assistant" alt="" width="64" height="64" class="w-full h-full object-contain" />
           </div>
-          <span class="text-xs font-black text-comic-ink mt-1">工具助手</span>
+          <span class="text-xs font-black text-comic-ink mt-1">{{ t('home.assistant') }}</span>
         </div>
       </div>
     </div>
@@ -44,7 +44,7 @@
       <div class="flex items-center gap-3">
         <ComicBurst type="red" size="sm" skew="left">SEARCH</ComicBurst>
         <h2 class="text-xl md:text-2xl font-black text-comic-ink">
-          找到的工具 ({{ filteredTools.length }})
+          {{ t('home.results', { count: filteredTools.length }) }}
         </h2>
       </div>
 
@@ -72,20 +72,20 @@
                 />
               </div>
               <h3 class="font-black text-lg text-comic-ink mb-1 group-hover:text-comic-blue">
-                {{ tool.title }}
+                {{ getToolTitle(tool) }}
               </h3>
               <p class="text-xs font-bold text-comic-ink/75 line-clamp-2">
-                {{ tool.desc }}
+                {{ getToolDescription(tool) }}
               </p>
             </div>
             <div class="text-[10px] font-black text-comic-ink/50 uppercase mt-4">
-              Category: {{ getCategoryName(tool.category) }}
+              {{ t('common.category') }}: {{ getCategoryName(tool.category) }}
             </div>
           </router-link>
           <button
             @click.stop.prevent="toggleFav(tool.key)"
             class="absolute top-3 right-3 w-8 h-8 flex items-center justify-center rounded-full border-2 border-comic-ink bg-white shadow-comic-sm hover:scale-110 transition-transform"
-            :title="isFav(tool.key) ? '取消收藏' : '加入收藏'"
+            :title="isFav(tool.key) ? t('common.removeFavorite') : t('common.addFavorite')"
           >
             <span class="text-base leading-none">{{ isFav(tool.key) ? '⭐' : '☆' }}</span>
           </button>
@@ -94,13 +94,13 @@
 
       <div v-else class="comic-panel p-12 bg-white text-center">
         <img :src="brandIcons.emptyState" alt="" width="112" height="112" class="w-28 h-28 object-contain mx-auto mb-4" />
-        <h3 class="text-xl font-black text-comic-ink mb-2">未找到匹配的工具</h3>
-        <p class="text-sm font-bold text-comic-ink/65">请尝试输入其它关键词，或者在左侧侧边栏按分类查找。</p>
+        <h3 class="text-xl font-black text-comic-ink mb-2">{{ t('home.noResults') }}</h3>
+        <p class="text-sm font-bold text-comic-ink/65">{{ t('home.noResultsHint') }}</p>
         <button 
           @click="store.searchQuery = ''"
           class="comic-btn text-xs py-2 px-4 mt-4"
         >
-          清除搜索条件
+          {{ t('home.clearSearch') }}
         </button>
       </div>
     </div>
@@ -110,7 +110,7 @@
       <div v-if="favTools.length" class="space-y-6">
         <div class="flex items-center gap-3">
           <ComicBurst type="red" size="sm" skew="left">FAV</ComicBurst>
-          <h2 class="text-xl md:text-2xl font-black text-comic-ink">⭐ 我的收藏</h2>
+          <h2 class="text-xl md:text-2xl font-black text-comic-ink">{{ t('home.favorites') }}</h2>
         </div>
         <ToolGrid :tools="favTools" :isfav="isFav" :toggle="toggleFav" />
       </div>
@@ -118,14 +118,14 @@
       <div v-if="recentTools.length" class="space-y-6">
         <div class="flex items-center gap-3">
           <ComicBurst type="blue" size="sm" skew="left">RECENT</ComicBurst>
-          <h2 class="text-xl md:text-2xl font-black text-comic-ink">🕘 最近使用</h2>
+          <h2 class="text-xl md:text-2xl font-black text-comic-ink">{{ t('home.recent') }}</h2>
         </div>
         <ToolGrid :tools="recentTools" :isfav="isFav" :toggle="toggleFav" />
       </div>
     </div>
 
     <!-- 正常分类列表 -->
-    <div v-else-if="!store.searchQuery.trim()" class="space-y-12">
+    <div v-if="!store.searchQuery.trim()" class="space-y-12">
       <div 
         v-for="cat in categories" 
         :key="cat.key" 
@@ -161,7 +161,7 @@
                 class="relative z-20 tracking-widest text-lg md:text-xl font-black whitespace-nowrap" 
                 :style="getCategoryTextStyle(cat.key)"
               >
-                {{ cat.title }}
+                {{ getCategoryTitle(cat) }}
               </span>
               
             </div>
@@ -195,7 +195,9 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { categories, tools } from '../data/tools'
+import { getCategoryTitle, getToolDescription, getToolTitle } from '../i18n/catalog'
 import { useComponentStore } from '../store/component'
 import { useFavorites } from '../composables/useFavorites'
 import { brandIcons } from '../utils/iconAssets'
@@ -204,6 +206,7 @@ import ComicBurst from '../components/Layout/ComicBurst.vue'
 import ToolGrid from '../components/Layout/ToolGrid.vue'
 
 const store = useComponentStore()
+const { t } = useI18n()
 const { favorites, recent, isFav, toggleFav } = useFavorites()
 
 const toolMap = computed(() => {
@@ -220,8 +223,10 @@ const filteredTools = computed(() => {
   const query = store.searchQuery.trim().toLowerCase()
   if (!query) return []
   return tools.filter(tool => {
-    return tool.title.toLowerCase().includes(query) || 
-           tool.desc.toLowerCase().includes(query) ||
+    return getToolTitle(tool, 'zh-CN').toLowerCase().includes(query) ||
+           getToolTitle(tool, 'en-US').toLowerCase().includes(query) ||
+           getToolDescription(tool, 'zh-CN').toLowerCase().includes(query) ||
+           getToolDescription(tool, 'en-US').toLowerCase().includes(query) ||
            tool.key.toLowerCase().includes(query)
   })
 })
@@ -232,7 +237,7 @@ const getToolsByCategory = (catKey: string) => {
 
 const getCategoryName = (catKey: string) => {
   const cat = categories.find(c => c.key === catKey)
-  return cat ? cat.title : catKey
+  return cat ? getCategoryTitle(cat) : catKey
 }
 
 // 不同的分类赋予不同的爆炸星颜色

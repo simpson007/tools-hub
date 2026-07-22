@@ -3,6 +3,7 @@ import { ref, computed } from 'vue'
 import DetailHeader from '../../Layout/DetailHeader.vue'
 import ToolDetail from '../../Layout/ToolDetail.vue'
 import { copyText } from '../../../utils/clipboard'
+import { translateLiteral } from '../../../i18n/literals'
 
 const MORSE: Record<string, string> = {
   A: '.-', B: '-...', C: '-.-.', D: '-..', E: '.', F: '..-.', G: '--.', H: '....',
@@ -29,7 +30,7 @@ const output = computed(() => {
       code === '/' ? ' ' : REV[code] ?? '?'
     ).join('')
   } catch (e) {
-    error.value = '解码失败'
+    error.value = translateLiteral('解码失败')
     return ''
   }
 })
@@ -62,21 +63,21 @@ async function copyRes() { await copyText(output.value) }
 
     <div class="comic-paper p-4 rounded-2xl">
       <div class="flex gap-2 mb-3">
-        <button class="comic-btn comic-btn-sm" :class="{ 'comic-btn-active': mode === 'en' }" @click="mode = 'en'">文本 → 摩斯</button>
-        <button class="comic-btn comic-btn-sm" :class="{ 'comic-btn-active': mode === 'de' }" @click="mode = 'de'">摩斯 → 文本</button>
+        <button class="comic-btn comic-btn-sm" :class="{ 'comic-btn-active': mode === 'en' }" @click="mode = 'en'">{{ $tr('文本 → 摩斯') }}</button>
+        <button class="comic-btn comic-btn-sm" :class="{ 'comic-btn-active': mode === 'de' }" @click="mode = 'de'">{{ $tr('摩斯 → 文本') }}</button>
       </div>
 
-      <label class="comic-label">输入</label>
+      <label class="comic-label">{{ $tr('输入') }}</label>
       <textarea v-model="input" class="comic-input h-28 comic-monospace" :placeholder="mode === 'en' ? 'HELLO WORLD' : '.... . .-.. .-.. ---'" />
 
       <div v-if="error" class="comic-bubble comic-bubble-red mt-2">{{ error }}</div>
 
       <div class="flex gap-3 mt-3">
-        <button class="comic-btn comic-btn-sm comic-btn-green" @click="copyRes">📋 复制</button>
-        <button class="comic-btn comic-btn-sm comic-btn-blue" v-if="mode === 'en'" @click="play">🔊 播放嘀嗒</button>
+        <button class="comic-btn comic-btn-sm comic-btn-green" @click="copyRes">📋 {{ $tr('复制') }}</button>
+        <button class="comic-btn comic-btn-sm comic-btn-blue" v-if="mode === 'en'" @click="play">🔊 {{ $tr('播放嘀嗒') }}</button>
       </div>
 
-      <label class="comic-label mt-4">结果</label>
+      <label class="comic-label mt-4">{{ $tr('结果') }}</label>
       <textarea :value="output" class="comic-input h-28 bg-yellow-50 comic-monospace" readonly />
     </div>
 

@@ -22,7 +22,7 @@
 import { computed } from 'vue'
 
 const props = withDefaults(defineProps<{
-  direction?: 'bottom-left' | 'bottom-right' | 'top-left' | 'left'
+  direction?: 'bottom-left' | 'bottom-right' | 'top-left' | 'left' | 'right'
 }>(), {
   direction: 'bottom-left'
 })
@@ -36,6 +36,8 @@ const tailBorderClasses = computed(() => {
       return 'top-[-14px] left-[24px] border-b-[14px] border-b-comic-ink border-x-[12px] border-x-transparent border-t-0'
     case 'left':
       return 'left-[-14px] top-[16px] border-r-[14px] border-r-comic-ink border-y-[10px] border-y-transparent border-l-0'
+    case 'right':
+      return 'right-[-14px] top-[16px] border-l-[14px] border-l-comic-ink border-y-[10px] border-y-transparent border-r-0'
     case 'bottom-left':
     default:
       return 'bottom-[-14px] left-[24px] border-t-[14px] border-t-comic-ink border-x-[12px] border-x-transparent border-b-0'
@@ -51,6 +53,8 @@ const tailBgClasses = computed(() => {
       return 'top-[-10px] left-[26px] border-b-[11px] border-b-white border-x-[10px] border-x-transparent border-t-0 z-20'
     case 'left':
       return 'left-[-10px] top-[16px] border-r-[11px] border-r-white border-y-[10px] border-y-transparent border-l-0 z-20'
+    case 'right':
+      return 'right-[-10px] top-[16px] border-l-[11px] border-l-white border-y-[10px] border-y-transparent border-r-0 z-20'
     case 'bottom-left':
     default:
       return 'bottom-[-10px] left-[26px] border-t-[11px] border-t-white border-x-[10px] border-x-transparent border-b-0 z-20'

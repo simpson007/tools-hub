@@ -3,6 +3,7 @@ import { ref, computed } from 'vue'
 import DetailHeader from '../../Layout/DetailHeader.vue'
 import ToolDetail from '../../Layout/ToolDetail.vue'
 import { copyText } from '../../../utils/clipboard'
+import { translateLiteral } from '../../../i18n/literals'
 
 const pattern = ref('(\\w+)@(\\w+)\\.(\\w+)')
 const flags = ref('g')
@@ -16,7 +17,7 @@ const matches = computed<{ value: string; groups: string[]; index: number }[]>((
   try {
     re = new RegExp(pattern.value, flags.value)
   } catch (e) {
-    error.value = '正则语法错误：' + (e as Error).message
+    error.value = translateLiteral('正则语法错误：') + (e as Error).message
     return []
   }
   const out: { value: string; groups: string[]; index: number }[] = []
@@ -63,31 +64,31 @@ function clearAll() { text.value = ''; pattern.value = '' }
     <div class="comic-paper p-4 rounded-2xl">
       <div class="flex items-center gap-2 flex-wrap">
         <span class="comic-monospace">/</span>
-        <input v-model="pattern" class="comic-input flex-1 comic-monospace" placeholder="正则表达式" />
+        <input v-model="pattern" class="comic-input flex-1 comic-monospace" :placeholder="$tr('正则表达式')" />
         <span class="comic-monospace">/</span>
         <input v-model="flags" class="comic-input w-20 comic-monospace" placeholder="gim" />
       </div>
 
       <div v-if="error" class="comic-bubble comic-bubble-red mt-2">{{ error }}</div>
 
-      <label class="comic-label mt-3">测试文本</label>
-      <textarea v-model="text" class="comic-input h-32" placeholder="在此粘贴待匹配文本" />
+      <label class="comic-label mt-3">{{ $tr('测试文本') }}</label>
+      <textarea v-model="text" class="comic-input h-32" :placeholder="$tr('在此粘贴待匹配文本')" />
 
-      <label class="comic-label mt-3">高亮预览</label>
+      <label class="comic-label mt-3">{{ $tr('高亮预览') }}</label>
       <div class="comic-input h-32 overflow-auto whitespace-pre-wrap break-words bg-white" v-html="highlighted" />
 
       <div class="flex gap-3 mt-3 items-center flex-wrap">
-        <button class="comic-btn comic-btn-sm" @click="copyRes">📋 复制匹配</button>
-        <button class="comic-btn comic-btn-sm comic-btn-red" @click="clearAll">🗑 清空</button>
-        <span class="comic-stat-box">匹配到 {{ matches.length }} 处</span>
+        <button class="comic-btn comic-btn-sm" @click="copyRes">📋 {{ $tr('复制匹配') }}</button>
+        <button class="comic-btn comic-btn-sm comic-btn-red" @click="clearAll">🗑 {{ $tr('清空') }}</button>
+        <span class="comic-stat-box">{{ $tr('匹配到') }} {{ matches.length }} {{ $tr('处') }}</span>
       </div>
 
       <div v-if="matches.length" class="mt-3">
-        <div class="comic-label">捕获组明细</div>
+        <div class="comic-label">{{ $tr('捕获组明细') }}</div>
         <div v-for="(m, i) in matches" :key="i" class="comic-cap-row">
           <span class="comic-cap-idx">#{{ i + 1 }}</span>
           <span class="comic-cap-val">{{ m.value }}</span>
-          <span v-if="m.groups.length" class="comic-cap-groups">组: {{ m.groups.join(' | ') }}</span>
+          <span v-if="m.groups.length" class="comic-cap-groups">{{ $tr('组:') }} {{ m.groups.join(' | ') }}</span>
         </div>
       </div>
     </div>

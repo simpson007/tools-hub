@@ -6,7 +6,7 @@
         to="/" 
         class="comic-btn comic-btn-red text-xs md:text-sm py-2 px-3 flex items-center gap-1"
       >
-        <span>⬅</span> <span>返回</span>
+        <span>⬅</span> <span>{{ t('common.back') }}</span>
       </router-link>
       
       <div class="flex items-center gap-2">
@@ -31,7 +31,11 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import { categories } from '../../data/tools'
+import { getCategoryTitle, getToolTitle } from '../../i18n/catalog'
+import { translateLiteral } from '../../i18n/literals'
+import type { ToolItem } from '../../types/tool'
 import ComicBurst from './ComicBurst.vue'
 
 const props = defineProps<{
@@ -42,14 +46,15 @@ const props = defineProps<{
 }>()
 
 const route = useRoute()
+const { t } = useI18n()
 
 // 优先使用传入的 props，否则读取路由元数据中的 toolInfo
 const toolInfo = computed(() => {
-  return route.meta?.toolInfo as any || null
+  return route.meta?.toolInfo as ToolItem | undefined
 })
 
 const toolTitle = computed(() => {
-  return props.title || toolInfo.value?.title || '未知工具'
+  return toolInfo.value ? getToolTitle(toolInfo.value) : props.title || t('common.unknownTool')
 })
 
 const toolIcon = computed(() => {
@@ -57,18 +62,20 @@ const toolIcon = computed(() => {
 })
 
 const toolBadge = computed(() => {
-  return props.badge || toolInfo.value?.badge || null
+  const badge = props.badge || toolInfo.value?.badge
+  return badge ? translateLiteral(badge) : null
 })
 
 const categoryTitle = computed(() => {
+  const toolCategory = toolInfo.value?.category
+  if (toolCategory) {
+    const cat = categories.find(c => c.key === toolCategory)
+    return cat ? getCategoryTitle(cat) : toolCategory
+  }
   if (props.category) {
     const cat = categories.find(c => c.key === props.category)
-    return cat ? cat.title : props.category
+    return cat ? getCategoryTitle(cat) : props.category
   }
-  if (toolInfo.value?.category) {
-    const cat = categories.find(c => c.key === toolInfo.value.category)
-    return cat ? cat.title : toolInfo.value.category
-  }
-  return '常用工具'
+  return t('common.utilities')
 })
 </script>

@@ -33,7 +33,7 @@
             ]"
           >
             <img :src="brandIcons.mark" alt="" width="32" height="32" class="w-8 h-8 object-contain" />
-            <span class="font-extrabold">显示全部</span>
+            <span class="font-extrabold">{{ t('common.allTools') }}</span>
           </button>
           
           <!-- 分类按钮 -->
@@ -47,7 +47,7 @@
             ]"
           >
             <img :src="cat.icon" alt="" width="32" height="32" loading="lazy" decoding="async" class="w-8 h-8 object-contain" />
-            <span class="font-extrabold">{{ cat.title }}</span>
+            <span class="font-extrabold">{{ getCategoryTitle(cat) }}</span>
           </button>
         </div>
       </div>
@@ -68,29 +68,32 @@
 </template>
 
 <script setup lang="ts">
+import { nextTick } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import { categories } from '../../data/tools'
+import { getCategoryTitle } from '../../i18n/catalog'
 import { useComponentStore } from '../../store/component'
 import { brandIcons } from '../../utils/iconAssets'
 
 const store = useComponentStore()
 const route = useRoute()
 const router = useRouter()
+const { t } = useI18n()
 
-const handleCategoryClick = (key: string) => {
+const handleCategoryClick = async (key: string) => {
   store.activeCategory = key
-  store.setSidebar(false) // 手机端自动关闭
-  
-  if (route.path !== '/') {
-    router.push('/').then(() => {
-      // 路由跳转后延迟执行滚动，确保 DOM 已经渲染
-      setTimeout(() => {
-        scrollToCategory(key)
-      }, 150)
-    })
-  } else {
-    scrollToCategory(key)
+  store.setSidebar(false)
+  store.searchQuery = ''
+  const hash = key ? `#category-${key}` : ''
+
+  if (route.path !== '/' || route.hash !== hash) {
+    await router.push({ path: '/', hash })
+    return
   }
+
+  await nextTick()
+  requestAnimationFrame(() => scrollToCategory(key))
 }
 
 const scrollToCategory = (key: string) => {

@@ -69,25 +69,25 @@ async function copyRes() { await copyText(String(result.value)) }
       <div class="flex gap-2 flex-wrap mb-3">
         <button v-for="(g, k) in groups" :key="k" class="comic-btn comic-btn-sm"
           :class="{ 'comic-btn-active': group === k }" @click="group = k as any; onGroupChange()">
-          {{ g.label }}
+          {{ $tr(g.label) }}
         </button>
       </div>
 
       <div class="flex items-center gap-2 flex-wrap">
         <input type="number" v-model.number="value" class="comic-input w-32" />
         <select v-model="fromUnit" class="comic-input w-28" :disabled="group === 'temp' && false">
-          <option v-for="(v, u) in (group === 'temp' ? tempUnits : groups[group].units)" :key="u" :value="u">{{ u }}</option>
+          <option v-for="(v, u) in (group === 'temp' ? tempUnits : groups[group].units)" :key="u" :value="u">{{ $tr(String(u)) }}</option>
         </select>
         <span class="comic-sound-effect-sm">→</span>
         <select v-model="toUnit" class="comic-input w-28">
-          <option v-for="(v, u) in (group === 'temp' ? tempUnits : groups[group].units)" :key="u" :value="u">{{ u }}</option>
+          <option v-for="(v, u) in (group === 'temp' ? tempUnits : groups[group].units)" :key="u" :value="u">{{ $tr(String(u)) }}</option>
         </select>
       </div>
 
       <div class="comic-stat-box mt-4 comic-btn-blue text-white text-lg">
-        = {{ result }} {{ toUnit }}
+        = {{ result }} {{ $tr(toUnit) }}
       </div>
-      <button class="comic-btn comic-btn-sm mt-3 comic-btn-green" @click="copyRes">📋 复制结果</button>
+      <button class="comic-btn comic-btn-sm mt-3 comic-btn-green" @click="copyRes">📋 {{ $tr('复制结果') }}</button>
     </div>
 
     <ToolDetail title="描述">

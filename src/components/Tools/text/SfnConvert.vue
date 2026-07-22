@@ -27,21 +27,21 @@ async function copyRes() { await copyText(result.value) }
 
     <div class="comic-paper p-4 rounded-2xl">
       <div class="flex gap-2 flex-wrap mb-3">
-        <button class="comic-btn comic-btn-sm" :class="{ 'comic-btn-active': mode === 't2s' }" @click="mode = 't2s'">繁→简</button>
-        <button class="comic-btn comic-btn-sm" :class="{ 'comic-btn-active': mode === 's2t' }" @click="mode = 's2t'">简→繁</button>
-        <button class="comic-btn comic-btn-sm" :class="{ 'comic-btn-active': mode === 's2tw' }" @click="mode = 's2tw'">简→台</button>
-        <button class="comic-btn comic-btn-sm" :class="{ 'comic-btn-active': mode === 'tw2s' }" @click="mode = 'tw2s'">台→简</button>
+        <button class="comic-btn comic-btn-sm" :class="{ 'comic-btn-active': mode === 't2s' }" @click="mode = 't2s'">{{ $tr('繁→简') }}</button>
+        <button class="comic-btn comic-btn-sm" :class="{ 'comic-btn-active': mode === 's2t' }" @click="mode = 's2t'">{{ $tr('简→繁') }}</button>
+        <button class="comic-btn comic-btn-sm" :class="{ 'comic-btn-active': mode === 's2tw' }" @click="mode = 's2tw'">{{ $tr('简→台') }}</button>
+        <button class="comic-btn comic-btn-sm" :class="{ 'comic-btn-active': mode === 'tw2s' }" @click="mode = 'tw2s'">{{ $tr('台→简') }}</button>
       </div>
 
-      <label class="comic-label">原始文本</label>
-      <textarea v-model="input" class="comic-input h-36" placeholder="输入要转换的文字" />
+      <label class="comic-label">{{ $tr('原始文本') }}</label>
+      <textarea v-model="input" class="comic-input h-36" :placeholder="$tr('输入要转换的文字')" />
 
       <div class="flex gap-3 mt-3">
-        <button class="comic-btn comic-btn-sm" @click="copyRes">📋 复制结果</button>
-        <button class="comic-btn comic-btn-sm comic-btn-red" @click="clearAll">🗑 清空</button>
+        <button class="comic-btn comic-btn-sm" @click="copyRes">📋 {{ $tr('复制结果') }}</button>
+        <button class="comic-btn comic-btn-sm comic-btn-red" @click="clearAll">🗑 {{ $tr('清空') }}</button>
       </div>
 
-      <label class="comic-label mt-4">转换结果</label>
+      <label class="comic-label mt-4">{{ $tr('转换结果') }}</label>
       <textarea :value="result" class="comic-input h-36 bg-yellow-50" readonly />
     </div>
 

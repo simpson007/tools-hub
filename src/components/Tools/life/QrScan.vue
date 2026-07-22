@@ -4,6 +4,7 @@ import jsQR from 'jsqr'
 import DetailHeader from '../../Layout/DetailHeader.vue'
 import ToolDetail from '../../Layout/ToolDetail.vue'
 import { copyText } from '../../../utils/clipboard'
+import { translateLiteral } from '../../../i18n/literals'
 
 const result = ref('')
 const error = ref('')
@@ -27,7 +28,7 @@ function onPick(e: Event) {
       const { data, width, height } = ctx.getImageData(0, 0, canvas.width, canvas.height)
       const decoded = jsQR(data, width, height)
       if (decoded) result.value = decoded.data
-      else error.value = '未能识别二维码，请换一张更清晰的图'
+      else error.value = translateLiteral('未能识别二维码，请换一张更清晰的图')
     }
     img.src = reader.result as string
   }
@@ -42,16 +43,16 @@ async function copyRes() { if (result.value) await copyText(result.value) }
     <DetailHeader title="二维码扫描" icon="📷" badge="生活" category="生活实用" />
 
     <div class="comic-paper p-4 rounded-2xl">
-      <label class="comic-label">上传二维码图片</label>
+      <label class="comic-label">{{ $tr('上传二维码图片') }}</label>
       <input type="file" accept="image/*" class="comic-input" @change="onPick" />
 
       <img v-if="preview" :src="preview" class="max-h-48 rounded border-2 border-black mx-auto block mt-3" />
 
       <div v-if="error" class="comic-bubble comic-bubble-red mt-3">{{ error }}</div>
 
-      <label class="comic-label mt-3">识别结果</label>
-      <textarea :value="result" class="comic-input h-24 bg-yellow-50" readonly placeholder="识别到的内容会显示在这里" />
-      <button class="comic-btn comic-btn-sm mt-3 comic-btn-blue" v-if="result" @click="copyRes">📋 复制</button>
+      <label class="comic-label mt-3">{{ $tr('识别结果') }}</label>
+      <textarea :value="result" class="comic-input h-24 bg-yellow-50" readonly :placeholder="$tr('识别到的内容会显示在这里')" />
+      <button class="comic-btn comic-btn-sm mt-3 comic-btn-blue" v-if="result" @click="copyRes">📋 {{ $tr('复制') }}</button>
     </div>
 
     <ToolDetail title="描述">

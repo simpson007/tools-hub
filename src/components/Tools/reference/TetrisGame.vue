@@ -1,8 +1,5 @@
 <script setup lang="ts">
 import { reactive, ref, onMounted, onUnmounted } from 'vue'
-import { ElButton, ElText } from 'element-plus'
-import 'element-plus/es/components/button/style/css'
-import 'element-plus/es/components/text/style/css'
 import DetailHeader from '../../Layout/DetailHeader.vue'
 import ToolDetail from '../../Layout/ToolDetail.vue'
 
@@ -387,140 +384,111 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="flex flex-col mt-3 ml-4 flex-1 mr-3">
-    <DetailHeader :title="info.title"></DetailHeader>
+  <div class="flex flex-col mt-3 flex-1">
+    <DetailHeader :title="info.title" icon="🧱" badge="游戏" category="娱乐游戏" />
 
-    <div class="p-6 rounded-2xl bg-white shadow-sm border border-gray-200">
-      <div class="max-w-4xl mx-auto">
-        <!-- 游戏信息 -->
-        <div class="grid grid-cols-2 md:grid-cols-6 gap-4 mb-6">
-          <div class="text-center bg-blue-50 p-3 rounded-lg border border-blue-200">
-            <h3 class="text-sm font-medium text-blue-900">得分</h3>
-            <p class="text-xl font-bold text-blue-600">{{ gameState.score }}</p>
+    <div class="comic-panel p-5 md:p-8 bg-white">
+      <div class="max-w-4xl mx-auto space-y-6">
+        <!-- 漫画风格指标 -->
+        <div class="grid grid-cols-2 md:grid-cols-6 gap-3 md:gap-4">
+          <div class="comic-stat-box bg-comic-yellow border-3 border-comic-ink rounded-xl p-3 text-center shadow-comic-sm">
+            <h3 class="text-xs font-black uppercase text-comic-ink">{{ $tr('得分') }}</h3>
+            <p class="text-2xl font-black text-comic-ink mt-1">{{ gameState.score }}</p>
           </div>
-          <div class="text-center bg-green-50 p-3 rounded-lg border border-green-200">
-            <h3 class="text-sm font-medium text-green-900">最高分</h3>
-            <p class="text-xl font-bold text-green-600">{{ gameState.highScore }}</p>
+          <div class="comic-stat-box bg-comic-green border-3 border-comic-ink rounded-xl p-3 text-center shadow-comic-sm">
+            <h3 class="text-xs font-black uppercase text-white filter drop-shadow-[1px_1px_0px_#000]">{{ $tr('最高分') }}</h3>
+            <p class="text-2xl font-black text-white filter drop-shadow-[1.5px_1.5px_0px_#000] mt-1">{{ gameState.highScore }}</p>
           </div>
-          <div class="text-center bg-purple-50 p-3 rounded-lg border border-purple-200">
-            <h3 class="text-sm font-medium text-purple-900">等级</h3>
-            <p class="text-xl font-bold text-purple-600">{{ gameState.level }}</p>
+          <div class="comic-stat-box bg-comic-blue border-3 border-comic-ink rounded-xl p-3 text-center shadow-comic-sm">
+            <h3 class="text-xs font-black uppercase text-white filter drop-shadow-[1px_1px_0px_#000]">{{ $tr('等级') }}</h3>
+            <p class="text-2xl font-black text-white filter drop-shadow-[1.5px_1.5px_0px_#000] mt-1">{{ gameState.level }}</p>
           </div>
-          <div class="text-center bg-orange-50 p-3 rounded-lg border border-orange-200">
-            <h3 class="text-sm font-medium text-orange-900">消除行数</h3>
-            <p class="text-xl font-bold text-orange-600">{{ gameState.lines }}</p>
+          <div class="comic-stat-box bg-comic-red border-3 border-comic-ink rounded-xl p-3 text-center shadow-comic-sm">
+            <h3 class="text-xs font-black uppercase text-white filter drop-shadow-[1px_1px_0px_#000]">{{ $tr('消除行数') }}</h3>
+            <p class="text-2xl font-black text-white filter drop-shadow-[1.5px_1.5px_0px_#000] mt-1">{{ gameState.lines }}</p>
           </div>
-          <div class="text-center bg-indigo-50 p-3 rounded-lg border border-indigo-200">
-            <h3 class="text-sm font-medium text-indigo-900">游戏板</h3>
-            <p class="text-xl font-bold text-indigo-600">{{ config.boardWidth }}×{{ config.boardHeight }}</p>
+          <div class="comic-stat-box bg-comic-paper border-3 border-comic-ink rounded-xl p-3 text-center shadow-comic-sm">
+            <h3 class="text-xs font-black uppercase text-comic-ink">{{ $tr('游戏板') }}</h3>
+            <p class="text-2xl font-black text-comic-ink mt-1">{{ config.boardWidth }}×{{ config.boardHeight }}</p>
           </div>
-          <div class="text-center bg-red-50 p-3 rounded-lg border border-red-200">
-            <h3 class="text-sm font-medium text-red-900">速度</h3>
-            <p class="text-xl font-bold text-red-600">{{ config.speedLevel }}级</p>
+          <div class="comic-stat-box bg-comic-yellow border-3 border-comic-ink rounded-xl p-3 text-center shadow-comic-sm">
+            <h3 class="text-xs font-black uppercase text-comic-ink">{{ $tr('速度') }}</h3>
+            <p class="text-2xl font-black text-comic-ink mt-1">{{ config.speedLevel }}{{ $tr('级') }}</p>
           </div>
         </div>
 
-        <!-- 速度控制和暂停按钮 -->
-        <div class="flex flex-col sm:flex-row justify-center items-center gap-4 mb-6">
-          <!-- 速度控制 -->
-          <div class="flex items-center gap-3 bg-gray-50 p-3 rounded-lg border border-gray-200">
-            <span class="text-sm font-medium text-gray-700">速度等级:</span>
-            <el-button 
-              size="small" 
+        <!-- 速度调节与控制 -->
+        <div class="flex flex-col sm:flex-row justify-center items-center gap-4 my-4">
+          <div class="flex items-center gap-3 border-3 border-comic-ink p-2.5 rounded-xl bg-comic-paper shadow-comic-xs">
+            <span class="text-xs font-black text-comic-ink">{{ $tr('速度等级:') }}</span>
+            <button 
               @click="changeSpeedLevel(-1)"
               :disabled="config.speedLevel <= config.minSpeedLevel"
-              class="bg-blue-500 hover:bg-blue-600"
+              class="comic-btn comic-btn-sm comic-btn-blue"
             >
-              慢
-            </el-button>
-            <span class="text-sm font-bold text-gray-800 min-w-[40px] text-center">{{ config.speedLevel }}</span>
-            <el-button 
-              size="small" 
+              {{ $tr('慢') }}
+            </button>
+            <span class="text-base font-black text-comic-ink min-w-[30px] text-center">{{ config.speedLevel }}</span>
+            <button 
               @click="changeSpeedLevel(1)"
               :disabled="config.speedLevel >= config.maxSpeedLevel"
-              class="bg-red-500 hover:bg-red-600"
+              class="comic-btn comic-btn-sm comic-btn-red"
             >
-              快
-            </el-button>
-            <span class="text-xs text-gray-500">(1慢-10快)</span>
+              {{ $tr('快') }}
+            </button>
           </div>
           
-          <!-- 游戏控制按钮 -->
           <div class="flex gap-3">
-            <!-- 暂停按钮 -->
-            <el-button 
+            <button 
+              v-if="!gameState.isPlaying && !gameState.gameOver"
+              @click="startGame" 
+              class="comic-btn comic-btn-yellow text-lg py-2.5 px-6 shadow-comic-md transform hover:scale-105"
+            >
+              ⚡ {{ $tr('开始游戏') }}
+            </button>
+            <button 
               v-if="gameState.isPlaying"
               @click="togglePause"
-              :type="gameState.isPaused ? 'success' : 'warning'"
-              :class="gameState.isPaused ? 'bg-green-500 hover:bg-green-600' : 'bg-yellow-500 hover:bg-yellow-600'"
+              class="comic-btn comic-btn-sm"
+              :class="gameState.isPaused ? 'comic-btn-green' : 'comic-btn-yellow'"
             >
-              {{ gameState.isPaused ? '继续 (P)' : '暂停 (P)' }}
-            </el-button>
-            
-            <!-- 重新开始按钮 -->
-            <el-button 
-              v-if="gameState.isPlaying"
+              {{ gameState.isPaused ? $tr('继续 (P)') : $tr('暂停 (P)') }}
+            </button>
+            <button 
+              v-if="gameState.isPlaying || gameState.gameOver"
               @click="restartGame" 
-              type="danger"
-              class="bg-red-500 hover:bg-red-600 border-red-600"
+              class="comic-btn comic-btn-sm comic-btn-red"
             >
-              重新开始
-            </el-button>
+              🔄 {{ $tr('重新开始') }}
+            </button>
           </div>
         </div>
 
-        <!-- 游戏控制 -->
-        <div class="flex justify-center mb-6">
-          <el-button 
-            v-if="!gameState.isPlaying && !gameState.gameOver"
-            @click="startGame" 
-            type="primary"
-            class="bg-blue-500 hover:bg-blue-600 border-blue-600"
-          >
-            开始游戏
-          </el-button>
-          <el-button 
-            v-if="gameState.gameOver"
-            @click="restartGame" 
-            type="success"
-            class="bg-green-500 hover:bg-green-600 border-green-600"
-          >
-            重新开始
-          </el-button>
-        </div>
-
-        <!-- 暂停提示 -->
-        <div v-if="gameState.isPaused && gameState.isPlaying" class="text-center mb-6">
-          <div class="bg-yellow-50 border-2 border-yellow-300 rounded-lg p-4 shadow-md">
-            <h3 class="text-lg font-medium text-yellow-900 mb-2">游戏已暂停</h3>
-            <p class="text-yellow-600">按 P 键或点击继续按钮恢复游戏</p>
-          </div>
-        </div>
-
-        <!-- 游戏区域 -->
-        <div class="flex justify-center mb-6">
-          <div class="flex gap-8">
-            <!-- 游戏板 -->
-            <div class="bg-gray-100 p-4 rounded-lg shadow-lg">
+        <!-- 游戏棋盘区域 (粗黑描边 + 黑色游戏机屏幕) -->
+        <div class="flex justify-center my-6">
+          <div class="flex flex-col md:flex-row gap-6 items-center md:items-start">
+            <!-- 核心游戏板 -->
+            <div class="border-4 border-comic-ink rounded-2xl bg-comic-ink p-3 shadow-comic-lg">
               <div 
-                class="border-2 border-gray-400 bg-gray-800 relative"
+                class="relative bg-[#1a1c23] border-2 border-comic-ink/50 box-content overflow-hidden"
                 :style="{
                   width: config.boardWidth * config.cellSize + 'px',
                   height: config.boardHeight * config.cellSize + 'px'
                 }"
               >
-                <!-- 游戏板格子 -->
+                <!-- 网格线图案 -->
+                <div class="absolute inset-0 comic-dots-pattern opacity-10 pointer-events-none"></div>
+
+                <!-- 锁定落下的方块 -->
                 <template v-for="(row, y) in board" :key="y">
                   <template v-for="(cell, x) in row" :key="`${x}-${y}`">
                     <div
-                      class="border border-gray-600 absolute"
-                      :class="{
-                        'bg-gray-700': cell === 0,
-                        'bg-blue-500': cell === 1
-                      }"
+                      v-if="cell === 1"
+                      class="border border-comic-ink/40 absolute rounded-xs"
                       :style="{
                         width: config.cellSize + 'px',
                         height: config.cellSize + 'px',
+                        backgroundColor: '#FFD700',
                         left: x * config.cellSize + 'px',
                         top: y * config.cellSize + 'px'
                       }"
@@ -528,13 +496,13 @@ onUnmounted(() => {
                   </template>
                 </template>
                 
-                <!-- 当前方块 -->
-                <template v-if="currentPiece && gameState.isPlaying">
+                <!-- 当前正在下落的方块 -->
+                <template v-if="currentPiece && gameState.isPlaying && !gameState.isPaused">
                   <template v-for="(row, y) in currentPiece.shape" :key="`piece-row-${y}`">
                     <template v-for="(cell, x) in row" :key="`piece-${x}-${y}`">
                       <div
                         v-if="cell"
-                        class="border border-gray-600 absolute"
+                        class="border-2 border-comic-ink absolute rounded-xs shadow-comic-xs"
                         :style="{
                           width: config.cellSize + 'px',
                           height: config.cellSize + 'px',
@@ -549,64 +517,62 @@ onUnmounted(() => {
               </div>
             </div>
 
-            <!-- 下一个方块预览 -->
-            <div class="bg-gray-100 p-4 rounded-lg shadow-lg">
-              <h3 class="text-lg font-medium text-gray-900 mb-3">下一个</h3>
+            <!-- 下一个方块预览窗口 -->
+            <div class="border-4 border-comic-ink rounded-2xl bg-comic-paper p-4 shadow-comic-md text-center min-w-[140px]">
+              <h3 class="text-sm font-black text-comic-ink mb-3 uppercase tracking-wider">{{ $tr('下一个') }}</h3>
               <div 
-                class="border-2 border-gray-400 bg-gray-800 p-2"
-                :style="{
-                  display: 'grid',
-                  gridTemplateColumns: `repeat(${nextPiece?.shape[0]?.length || 4}, ${config.cellSize * 0.8}px)`,
-                  gap: '1px'
-                }"
+                class="border-3 border-comic-ink bg-[#1a1c23] p-3 rounded-xl flex items-center justify-center min-h-[100px]"
               >
-                <template v-if="nextPiece">
-                  <div
-                    v-for="cell in nextPiece.shape.flat()"
-                    :key="Math.random()"
-                    class="border border-gray-600"
-                    :class="{
-                      'bg-gray-700': !cell,
-                      'bg-blue-500': cell
-                    }"
-                    :style="{
-                      width: config.cellSize * 0.8 + 'px',
-                      height: config.cellSize * 0.8 + 'px',
-                      backgroundColor: cell ? pieceColors[nextPiece.type as keyof typeof pieceColors] : '#374151'
-                    }"
-                  ></div>
-                </template>
+                <div 
+                  v-if="nextPiece"
+                  class="grid gap-1"
+                  :style="{
+                    gridTemplateColumns: `repeat(${nextPiece.shape[0].length}, ${config.cellSize * 0.75}px)`
+                  }"
+                >
+                  <template v-for="(row, y) in nextPiece.shape" :key="`next-row-${y}`">
+                    <template v-for="(cell, x) in row" :key="`next-${x}-${y}`">
+                      <div
+                        class="rounded-xs border border-comic-ink/50"
+                        :style="{
+                          width: config.cellSize * 0.75 + 'px',
+                          height: config.cellSize * 0.75 + 'px',
+                          backgroundColor: cell ? pieceColors[nextPiece.type as keyof typeof pieceColors] : 'transparent'
+                        }"
+                      ></div>
+                    </template>
+                  </template>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- 游戏结束提示 -->
-        <div v-if="gameState.gameOver" class="text-center mb-6">
-          <div class="bg-red-50 border-2 border-red-300 rounded-lg p-4 shadow-md">
-            <h3 class="text-lg font-medium text-red-900 mb-2">游戏结束！</h3>
-            <p class="text-red-600">最终得分: {{ gameState.score }}</p>
-            <p class="text-red-600">消除行数: {{ gameState.lines }}</p>
-            <p class="text-red-600">达到等级: {{ gameState.level }}</p>
-            <p v-if="gameState.score > gameState.highScore" class="text-yellow-600 font-medium mt-2">
-              新纪录！恭喜你创造了新的最高分！
-            </p>
+        <!-- 游戏结束结算 -->
+        <div v-if="gameState.gameOver" class="comic-panel bg-comic-yellow/20 border-3 border-comic-ink p-6 text-center rounded-xl shadow-comic-md">
+          <h3 class="text-2xl font-black text-comic-ink mb-2">🎉 {{ $tr('游戏结束！') }}</h3>
+          <div class="flex justify-center gap-6 text-base font-black text-comic-ink my-3">
+            <span>{{ $tr('最终得分:') }} <span class="text-comic-red text-xl">{{ gameState.score }}</span></span>
+            <span>{{ $tr('消除行数:') }} <span class="text-comic-blue text-xl">{{ gameState.lines }}</span></span>
+            <span>{{ $tr('达到等级:') }} <span class="text-comic-green text-xl">{{ gameState.level }}</span></span>
           </div>
         </div>
 
         <!-- 游戏说明 -->
-        <div class="bg-gray-50 rounded-lg p-4 border-2 border-gray-200 shadow-sm">
-          <h3 class="text-lg font-medium text-gray-900 mb-3">游戏说明</h3>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-600">
-            <div class="bg-white p-3 rounded border border-gray-200">
-              <p><strong class="text-blue-600">游戏目标：</strong>消除完整的横行，获得高分</p>
-              <p><strong class="text-blue-600">操作方式：</strong>方向键或WASD控制，空格键/W键旋转</p>
-              <p><strong class="text-blue-600">游戏控制：</strong>P键暂停/继续，可调节下落速度</p>
+        <div class="border-3 border-comic-ink rounded-xl p-5 bg-comic-paper shadow-comic-sm">
+          <h3 class="text-base font-black text-comic-ink mb-3 flex items-center gap-2">
+            <span>💥</span> {{ $tr('游戏说明') }}
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs md:text-sm font-bold text-comic-ink">
+            <div class="bg-white p-3 border-2 border-comic-ink rounded-lg shadow-comic-xs">
+              <p class="mb-1"><strong class="text-comic-blue">{{ $tr('游戏目标：') }}</strong>{{ $tr('消除完整的横行，获得高分') }}</p>
+              <p class="mb-1"><strong class="text-comic-blue">{{ $tr('操作方式：') }}</strong>{{ $tr('方向键或WASD控制，空格键/W键旋转') }}</p>
+              <p><strong class="text-comic-blue">{{ $tr('游戏控制：') }}</strong>{{ $tr('P键暂停/继续，可调节下落速度') }}</p>
             </div>
-            <div class="bg-white p-3 rounded border border-gray-200">
-              <p><strong class="text-green-600">键盘操作：</strong>A/←左移，D/→右移，S/↓快降，W/↑/空格旋转</p>
-              <p><strong class="text-purple-600">得分规则：</strong>每消除一行+100分×当前等级</p>
-              <p><strong class="text-red-600">升级机制：</strong>每消除10行升一级，速度加快</p>
+            <div class="bg-white p-3 border-2 border-comic-ink rounded-lg shadow-comic-xs">
+              <p class="mb-1"><strong class="text-comic-green">{{ $tr('键盘操作：') }}</strong>{{ $tr('A/←左移，D/→右移，S/↓快降，W/↑/空格旋转') }}</p>
+              <p class="mb-1"><strong class="text-comic-red">{{ $tr('得分规则：') }}</strong>{{ $tr('每消除一行+100分×当前等级') }}</p>
+              <p><strong class="text-comic-red">{{ $tr('升级机制：') }}</strong>{{ $tr('每消除10行升一级，速度加快') }}</p>
             </div>
           </div>
         </div>
@@ -615,16 +581,9 @@ onUnmounted(() => {
 
     <!-- 工具详情 -->
     <ToolDetail title="描述">
-      <el-text>
-        经典俄罗斯方块游戏，考验你的空间思维和反应速度：<br><br>
-        
-        游戏特色：经典俄罗斯方块玩法，7种不同形状的方块，实时得分统计<br>
-        操作方式：方向键控制移动，空格键旋转方块，消除完整横行<br>
-        游戏目标：尽可能多地消除横行，获得高分，挑战更高等级<br>
-        训练效果：锻炼空间思维能力、反应速度和策略规划<br><br>
-        
-        适合所有年龄段，是经典的益智游戏。
-      </el-text>
+      <p class="comic-text font-bold leading-relaxed">
+        经典俄罗斯方块游戏，考验你的空间几何思维与极限手速！控制 7 种不同形状的方块降落拼叠，连续消除满行冲刺高分！
+      </p>
     </ToolDetail>
   </div>
 </template>

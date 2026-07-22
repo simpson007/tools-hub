@@ -23,10 +23,10 @@
             />
           </div>
           <h3 class="font-black text-lg text-comic-ink mb-1">
-            {{ tool.title }}
+            {{ getToolTitle(tool) }}
           </h3>
           <p class="text-xs font-bold text-comic-ink/75 line-clamp-2">
-            {{ tool.desc }}
+            {{ getToolDescription(tool) }}
           </p>
         </div>
         <div class="text-[10px] font-black text-comic-ink/50 uppercase mt-4">
@@ -38,7 +38,7 @@
       <button
         @click.stop.prevent="toggle(tool.key)"
         class="absolute top-3 right-3 w-8 h-8 flex items-center justify-center rounded-full border-2 border-comic-ink bg-white shadow-comic-sm hover:scale-110 transition-transform"
-        :title="isfav(tool.key) ? '取消收藏' : '加入收藏'"
+        :title="isfav(tool.key) ? t('common.removeFavorite') : t('common.addFavorite')"
       >
         <span class="text-base leading-none">{{ isfav(tool.key) ? '⭐' : '☆' }}</span>
       </button>
@@ -48,7 +48,11 @@
 
 <script setup lang="ts">
 import { categories } from '../../data/tools'
+import { getCategoryTitle, getToolDescription, getToolTitle } from '../../i18n/catalog'
 import type { ToolItem } from '../../types/tool'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 const props = defineProps<{
   tools: ToolItem[]
@@ -58,6 +62,6 @@ const props = defineProps<{
 
 function categoryName(catKey: string) {
   const cat = categories.find((c) => c.key === catKey)
-  return cat ? cat.title : catKey
+  return cat ? getCategoryTitle(cat) : catKey
 }
 </script>

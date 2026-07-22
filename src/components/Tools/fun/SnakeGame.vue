@@ -89,20 +89,20 @@ const cells = () => {
     <DetailHeader title="贪吃蛇大冒险" icon="🐍" badge="游戏" category="娱乐游戏" />
 
     <div class="comic-paper p-4 rounded-2xl flex flex-col items-center">
-      <div class="comic-stat-box comic-btn-blue text-white mb-3">得分 {{ score }}</div>
+      <div class="comic-stat-box comic-btn-blue text-white mb-3">{{ $tr('得分') }} {{ score }}</div>
 
-      <div class="grid border-4 border-black" :style="{ gridTemplateColumns: `repeat(${COLS}, ${CELL}px)`, width: COLS * CELL + 'px' }">
+      <div class="grid border-4 border-comic-ink box-content w-fit shadow-comic-md" :style="{ gridTemplateColumns: `repeat(${COLS}, ${CELL}px)` }">
         <div v-for="(c, i) in cells()" :key="i" :class="c.t"
           :style="{ width: CELL + 'px', height: CELL + 'px' }"
-          class="border border-black/10" />
+          class="border border-comic-ink/10" />
       </div>
 
       <div class="mt-4 flex gap-3">
-        <button class="comic-btn comic-btn-sm comic-btn-green" v-if="!started" @click="start">▶ 开始</button>
-        <button class="comic-btn comic-btn-sm comic-btn-red" v-if="dead">💀 游戏结束</button>
-        <button class="comic-btn comic-btn-sm" @click="restart">🔄 重开</button>
+        <button class="comic-btn comic-btn-sm comic-btn-green" v-if="!started" @click="start">▶ {{ $tr('开始') }}</button>
+        <button class="comic-btn comic-btn-sm comic-btn-red" v-if="dead">💀 {{ $tr('游戏结束') }}</button>
+        <button class="comic-btn comic-btn-sm" @click="restart">🔄 {{ $tr('重开') }}</button>
       </div>
-      <p class="comic-text mt-3 text-center">方向键 / WASD 控制，吃到红点得分，撞墙或自咬即结束。</p>
+      <p class="comic-text mt-3 text-center">{{ $tr('方向键 / WASD 控制，吃到红点得分，撞墙或自咬即结束。') }}</p>
     </div>
 
     <ToolDetail title="描述">

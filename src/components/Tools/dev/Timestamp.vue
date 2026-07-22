@@ -7,23 +7,23 @@
       <div class="relative z-10 space-y-5">
         <!-- 当前时间实时显示 -->
         <div class="comic-stat-box bg-comic-ink text-white text-center">
-          <div class="text-xs font-extrabold opacity-80 mb-1">当前时间（北京）</div>
+          <div class="text-xs font-extrabold opacity-80 mb-1">{{ $tr('当前时间（北京）') }}</div>
           <div class="text-xl md:text-2xl font-black">{{ nowText }}</div>
-          <div class="text-sm font-bold mt-1 opacity-90">秒级 {{ sec }} · 毫秒级 {{ ms }}</div>
+          <div class="text-sm font-bold mt-1 opacity-90">{{ $tr('秒级') }} {{ sec }} · {{ $tr('毫秒级') }} {{ ms }}</div>
         </div>
 
         <!-- 时间戳 → 日期 -->
         <div class="border-3 border-comic-ink rounded-lg p-4 bg-comic-paper space-y-3">
-          <div class="font-black text-comic-ink text-lg">⏱ 时间戳 → 日期</div>
+          <div class="font-black text-comic-ink text-lg">⏱ {{ $tr('时间戳 → 日期') }}</div>
           <div class="flex flex-wrap items-center gap-2">
             <input
               v-model="tsInput"
               @input="tsToDate"
               class="comic-input flex-1 min-w-[200px] font-mono text-sm"
-              placeholder="输入 Unix 时间戳（秒或毫秒）"
+              :placeholder="$tr('输入 Unix 时间戳（秒或毫秒）')"
             />
             <label class="flex items-center gap-1 font-bold text-comic-ink text-sm">
-              <input type="checkbox" v-model="tsIsMs" @change="tsToDate" /> 毫秒
+              <input type="checkbox" v-model="tsIsMs" @change="tsToDate" /> {{ $tr('毫秒') }}
             </label>
           </div>
           <div class="font-bold text-comic-ink break-all">→ {{ tsResult || '—' }}</div>
@@ -31,7 +31,7 @@
 
         <!-- 日期 → 时间戳 -->
         <div class="border-3 border-comic-ink rounded-lg p-4 bg-comic-paper space-y-3">
-          <div class="font-black text-comic-ink text-lg">📅 日期 → 时间戳</div>
+          <div class="font-black text-comic-ink text-lg">📅 {{ $tr('日期 → 时间戳') }}</div>
           <div class="flex flex-wrap items-center gap-2">
             <input
               v-model="dateInput"
@@ -40,10 +40,10 @@
               step="1"
               class="comic-input flex-1 min-w-[200px] font-mono text-sm"
             />
-            <button class="comic-btn comic-btn-blue comic-btn-sm" @click="useNow">当前时间</button>
+            <button class="comic-btn comic-btn-blue comic-btn-sm" @click="useNow">{{ $tr('当前时间') }}</button>
           </div>
-          <div class="font-bold text-comic-ink">秒级：<span class="font-mono break-all">{{ dateSec || '—' }}</span></div>
-          <div class="font-bold text-comic-ink">毫秒级：<span class="font-mono break-all">{{ dateMs || '—' }}</span></div>
+          <div class="font-bold text-comic-ink">{{ $tr('秒级：') }} <span class="font-mono break-all">{{ dateSec || '—' }}</span></div>
+          <div class="font-bold text-comic-ink">{{ $tr('毫秒级：') }} <span class="font-mono break-all">{{ dateMs || '—' }}</span></div>
         </div>
       </div>
     </div>
@@ -60,6 +60,7 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 import DetailHeader from '../../Layout/DetailHeader.vue'
 import ToolDetail from '../../Layout/ToolDetail.vue'
+import { translateLiteral } from '../../../i18n/literals'
 
 const nowText = ref('')
 const sec = ref(0)
@@ -99,7 +100,7 @@ function tsToDate() {
   let n = Number(raw)
   if (!tsIsMs.value && raw.length <= 11) n = n * 1000
   const d = new Date(n)
-  tsResult.value = isNaN(d.getTime()) ? '无效时间戳' : fmt(d)
+  tsResult.value = isNaN(d.getTime()) ? translateLiteral('无效时间戳') : fmt(d)
 }
 
 function dateToTs() {

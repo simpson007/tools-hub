@@ -35,14 +35,14 @@ async function copyAll() {
 
     <div class="comic-paper p-4 rounded-2xl">
       <div class="flex gap-4 items-center flex-wrap">
-        <label class="comic-check">数量
-          <input type="number" min="1" max="100" step="1" v-model.number="count" class="comic-input !w-24 min-w-24 ml-2 text-center" aria-label="UUID 生成数量" />
+        <label class="comic-check">{{ $tr('数量') }}
+          <input type="number" min="1" max="100" step="1" v-model.number="count" class="comic-input !w-24 min-w-24 ml-2 text-center" :aria-label="$tr('UUID 生成数量')" />
         </label>
         <label class="comic-check">
-          <input type="checkbox" v-model="uppercase" /> 大写
+          <input type="checkbox" v-model="uppercase" /> {{ $tr('大写') }}
         </label>
-        <button class="comic-btn comic-btn-sm" @click="generate">⚡ 生成</button>
-        <button class="comic-btn comic-btn-sm comic-btn-blue" v-if="list.length" @click="copyAll">📋 复制全部</button>
+        <button class="comic-btn comic-btn-sm" @click="generate">⚡ {{ $tr('生成') }}</button>
+        <button class="comic-btn comic-btn-sm comic-btn-blue" v-if="list.length" @click="copyAll">📋 {{ $tr('复制全部') }}</button>
       </div>
 
       <div v-if="list.length" class="mt-4 space-y-2">
@@ -50,7 +50,7 @@ async function copyAll() {
           class="comic-cap-row">
           <span class="comic-cap-idx">#{{ i + 1 }}</span>
           <span class="comic-cap-val flex-1">{{ format(u) }}</span>
-          <button class="comic-btn comic-btn-sm" @click="copyText(format(u))">复制</button>
+          <button class="comic-btn comic-btn-sm" @click="copyText(format(u))">{{ $tr('复制') }}</button>
         </div>
       </div>
     </div>

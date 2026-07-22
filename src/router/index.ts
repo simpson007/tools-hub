@@ -1,5 +1,8 @@
+import { watch } from 'vue'
 import { createRouter, createWebHashHistory, type RouteRecordRaw } from 'vue-router'
 import { tools } from '../data/tools'
+import { i18n } from '../i18n'
+import { getToolTitle } from '../i18n/catalog'
 
 // 静态页面路由
 const routes: RouteRecordRaw[] = [
@@ -7,13 +10,13 @@ const routes: RouteRecordRaw[] = [
     path: '/',
     name: 'Home',
     component: () => import('@/views/Home.vue'),
-    meta: { title: '首页 - COMIC BOX' }
+    meta: { titleKey: 'meta.homeTitle' }
   },
   {
     path: '/about',
     name: 'About',
     component: () => import('@/views/About.vue'),
-    meta: { title: '关于本站 - COMIC BOX' }
+    meta: { titleKey: 'meta.aboutTitle' }
   }
 ]
 
@@ -24,7 +27,6 @@ tools.forEach(tool => {
     name: tool.key,
     component: tool.component,
     meta: {
-      title: `${tool.title} - COMIC BOX`,
       toolInfo: tool
     }
   })
@@ -33,20 +35,39 @@ tools.forEach(tool => {
 const router = createRouter({
   history: createWebHashHistory(),
   routes,
-  scrollBehavior(_to, _from, savedPosition) {
+  async scrollBehavior(to, _from, savedPosition) {
     if (savedPosition) {
       return savedPosition
-    } else {
-      return { top: 0 }
     }
+    if (to.hash) {
+      await waitForHashTarget(to.hash)
+      return { el: to.hash, top: 80, behavior: 'smooth' }
+    }
+    return { top: 0 }
   }
 })
 
-// 全局路由守卫修改标题
+function waitForHashTarget(hash: string, timeout = 2000): Promise<void> {
+  const id = hash.slice(1)
+  if (document.getElementById(id)) return Promise.resolve()
+
+  return new Promise((resolve) => {
+    let timer: number | undefined
+    const observer = new MutationObserver(() => {
+      if (document.getElementById(id)) finish()
+    })
+    const finish = () => {
+      observer.disconnect()
+      if (timer) window.clearTimeout(timer)
+      resolve()
+    }
+
+    observer.observe(document.body, { childList: true, subtree: true })
+    timer = window.setTimeout(finish, timeout)
+  })
+}
+
 router.beforeEach((to, _from, next) => {
-  if (to.meta?.title) {
-    document.title = to.meta.title as string
-  }
   if ((to.meta as any)?.toolInfo?.key) {
     try {
       const raw = localStorage.getItem('comicbox:recent')
@@ -61,5 +82,19 @@ router.beforeEach((to, _from, next) => {
   }
   next()
 })
+
+function updateDocumentTitle() {
+  const route = router.currentRoute.value
+  const tool = route.meta?.toolInfo as typeof tools[number] | undefined
+  if (tool) {
+    document.title = `${getToolTitle(tool)} - COMIC BOX`
+    return
+  }
+  const titleKey = route.meta?.titleKey as string | undefined
+  document.title = titleKey ? i18n.global.t(titleKey) : 'COMIC BOX'
+}
+
+router.afterEach(updateDocumentTitle)
+watch(i18n.global.locale, updateDocumentTitle)
 
 export default router

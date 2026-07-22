@@ -1,8 +1,5 @@
 <script setup lang="ts">
 import { reactive, ref, onMounted, onUnmounted } from 'vue'
-import { ElButton, ElText } from 'element-plus'
-import 'element-plus/es/components/button/style/css'
-import 'element-plus/es/components/text/style/css'
 import DetailHeader from '../../Layout/DetailHeader.vue'
 import ToolDetail from '../../Layout/ToolDetail.vue'
 
@@ -524,47 +521,46 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="flex flex-col mt-3 ml-4 flex-1 mr-3">
-    <DetailHeader :title="info.title"></DetailHeader>
+  <div class="flex flex-col mt-3 flex-1">
+    <DetailHeader :title="info.title" icon="🧩" badge="游戏" category="娱乐游戏" />
 
-    <div class="p-6 rounded-2xl bg-white shadow-sm border border-gray-200">
-      <div class="max-w-2xl mx-auto">
-        <!-- 游戏信息 -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-          <div class="text-center bg-blue-50 p-3 rounded-lg border border-blue-200">
-            <h3 class="text-sm font-medium text-blue-900">得分</h3>
-            <p class="text-xl font-bold text-blue-600">{{ gameState.score }}</p>
+    <div class="comic-panel p-5 md:p-8 bg-white">
+      <div class="max-w-2xl mx-auto space-y-6">
+        <!-- 漫画风格指标卡片 -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+          <div class="comic-stat-box bg-comic-yellow border-3 border-comic-ink rounded-xl p-3 text-center shadow-comic-sm">
+            <h3 class="text-xs font-black uppercase text-comic-ink">{{ $tr('得分') }}</h3>
+            <p class="text-2xl font-black text-comic-ink mt-1">{{ gameState.score }}</p>
           </div>
-          <div class="text-center bg-green-50 p-3 rounded-lg border border-green-200">
-            <h3 class="text-sm font-medium text-green-900">最高分</h3>
-            <p class="text-xl font-bold text-green-600">{{ gameState.highScore }}</p>
+          <div class="comic-stat-box bg-comic-green border-3 border-comic-ink rounded-xl p-3 text-center shadow-comic-sm">
+            <h3 class="text-xs font-black uppercase text-white filter drop-shadow-[1px_1px_0px_#000]">{{ $tr('最高分') }}</h3>
+            <p class="text-2xl font-black text-white filter drop-shadow-[1.5px_1.5px_0px_#000] mt-1">{{ gameState.highScore }}</p>
           </div>
-          <div class="text-center bg-purple-50 p-3 rounded-lg border border-purple-200">
-            <h3 class="text-sm font-medium text-purple-900">最佳方块</h3>
-            <p class="text-xl font-bold text-purple-600">{{ gameState.bestTile }}</p>
+          <div class="comic-stat-box bg-comic-blue border-3 border-comic-ink rounded-xl p-3 text-center shadow-comic-sm">
+            <h3 class="text-xs font-black uppercase text-white filter drop-shadow-[1px_1px_0px_#000]">{{ $tr('最佳方块') }}</h3>
+            <p class="text-2xl font-black text-white filter drop-shadow-[1.5px_1.5px_0px_#000] mt-1">{{ gameState.bestTile }}</p>
           </div>
-          <div class="text-center bg-indigo-50 p-3 rounded-lg border border-indigo-200">
-            <h3 class="text-sm font-medium text-indigo-900">游戏板</h3>
-            <p class="text-xl font-bold text-indigo-600">{{ config.gridSize }}×{{ config.gridSize }}</p>
+          <div class="comic-stat-box bg-comic-paper border-3 border-comic-ink rounded-xl p-3 text-center shadow-comic-sm">
+            <h3 class="text-xs font-black uppercase text-comic-ink">{{ $tr('游戏板') }}</h3>
+            <p class="text-2xl font-black text-comic-ink mt-1">{{ config.gridSize }}×{{ config.gridSize }}</p>
           </div>
         </div>
 
-        <!-- 游戏控制 -->
-        <div class="flex justify-center mb-6">
-          <el-button 
+        <!-- 游戏控制按钮 -->
+        <div class="flex justify-center my-4">
+          <button 
             v-if="gameState.gameOver"
             @click="restartGame" 
-            type="success"
-            class="bg-green-500 hover:bg-green-600 border-green-600"
+            class="comic-btn comic-btn-green text-lg py-3 px-8 shadow-comic-md transform hover:scale-105"
           >
-            重新开始
-          </el-button>
+            🔄 {{ $tr('重新开始') }}
+          </button>
         </div>
 
-        <!-- 游戏区域 -->
-        <div class="flex justify-center mb-6">
+        <!-- 游戏棋盘区域 (粗黑描边与偏置投影) -->
+        <div class="flex justify-center my-6">
           <div 
-            class="game-board bg-gray-300 p-4 rounded-lg shadow-lg"
+            class="game-board bg-comic-paper border-4 border-comic-ink p-4 rounded-2xl shadow-comic-lg select-none"
             :style="{
               display: 'grid',
               gridTemplateColumns: `repeat(${config.gridSize}, ${config.cellSize}px)`,
@@ -572,17 +568,16 @@ onUnmounted(() => {
             }"
           >
             <template v-for="(row, i) in board" :key="`row-${i}`">
-              <template v-for="cell in row" :key="Math.random()">
+              <template v-for="(cell, j) in row" :key="`cell-${i}-${j}`">
                 <div
-                  class="bg-gray-200 rounded-lg flex items-center justify-center font-bold transition-all duration-200"
+                  class="border-3 border-comic-ink rounded-xl flex items-center justify-center font-black transition-all duration-200 shadow-comic-xs"
                   :class="[
-                    getTileColor(cell),
-                    getTileTextColor(cell)
+                    cell ? 'bg-comic-yellow text-comic-ink' : 'bg-white/60 text-transparent'
                   ]"
                   :style="{
                     width: config.cellSize + 'px',
                     height: config.cellSize + 'px',
-                    fontSize: cell >= 1000 ? '1.5rem' : cell >= 100 ? '1.75rem' : '2rem'
+                    fontSize: cell >= 1000 ? '1.25rem' : cell >= 100 ? '1.5rem' : '1.8rem'
                   }"
                 >
                   {{ cell || '' }}
@@ -592,37 +587,28 @@ onUnmounted(() => {
           </div>
         </div>
 
-        <!-- 获胜提示 -->
-        <div v-if="gameState.won && !gameState.gameOver" class="text-center mb-6">
-          <div class="bg-yellow-50 border-2 border-yellow-300 rounded-lg p-4 shadow-md">
-            <h3 class="text-lg font-medium text-yellow-900 mb-2">恭喜获胜！</h3>
-            <p class="text-yellow-600">你已经达到了2048！可以继续游戏挑战更高分数</p>
-          </div>
-        </div>
-
-        <!-- 游戏结束提示 -->
-        <div v-if="gameState.gameOver" class="text-center mb-6">
-          <div class="bg-red-50 border-2 border-red-300 rounded-lg p-4 shadow-md">
-            <h3 class="text-lg font-medium text-red-900 mb-2">游戏结束！</h3>
-            <p class="text-red-600">最终得分: {{ gameState.score }}</p>
-            <p class="text-red-600">最佳方块: {{ gameState.bestTile }}</p>
-            <p v-if="gameState.score > gameState.highScore" class="text-yellow-600 font-medium mt-2">
-              新纪录！恭喜你创造了新的最高分！
-            </p>
+        <!-- 游戏结束/获胜卡片 -->
+        <div v-if="gameState.gameOver" class="comic-panel bg-comic-yellow/20 border-3 border-comic-ink p-6 text-center rounded-xl shadow-comic-md">
+          <h3 class="text-2xl font-black text-comic-ink mb-2">🎉 {{ $tr('游戏结束！') }}</h3>
+          <div class="flex justify-center gap-6 text-base font-black text-comic-ink my-3">
+            <span>{{ $tr('最终得分:') }} <span class="text-comic-red text-xl">{{ gameState.score }}</span></span>
+            <span>{{ $tr('最佳方块:') }} <span class="text-comic-blue text-xl">{{ gameState.bestTile }}</span></span>
           </div>
         </div>
 
         <!-- 游戏说明 -->
-        <div class="bg-gray-50 rounded-lg p-4 border-2 border-gray-200 shadow-sm">
-          <h3 class="text-lg font-medium text-gray-900 mb-3">游戏说明</h3>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-600">
-            <div class="bg-white p-3 rounded border border-gray-200">
-              <p><strong class="text-blue-600">游戏目标：</strong>通过滑动合并相同数字，达到2048</p>
-              <p><strong class="text-blue-600">操作方式：</strong>键盘方向键/WASD，鼠标拖拽，触摸滑动</p>
+        <div class="border-3 border-comic-ink rounded-xl p-5 bg-comic-paper shadow-comic-sm">
+          <h3 class="text-base font-black text-comic-ink mb-3 flex items-center gap-2">
+            <span>💥</span> {{ $tr('游戏说明') }}
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs md:text-sm font-bold text-comic-ink">
+            <div class="bg-white p-3 border-2 border-comic-ink rounded-lg shadow-comic-xs">
+              <p class="mb-1"><strong class="text-comic-blue">{{ $tr('游戏目标：') }}</strong>{{ $tr('通过滑动合并相同数字，达到2048') }}</p>
+              <p><strong class="text-comic-blue">{{ $tr('操作方式：') }}</strong>{{ $tr('键盘方向键/WASD，鼠标拖拽，触摸滑动') }}</p>
             </div>
-            <div class="bg-white p-3 rounded border border-gray-200">
-              <p><strong class="text-green-600">合并规则：</strong>相同数字的方块相撞时会合并</p>
-              <p><strong class="text-red-600">挑战：</strong>每次移动后会随机出现新的数字</p>
+            <div class="bg-white p-3 border-2 border-comic-ink rounded-lg shadow-comic-xs">
+              <p class="mb-1"><strong class="text-comic-green">{{ $tr('合并规则：') }}</strong>{{ $tr('相同数字的方块相撞时会合并') }}</p>
+              <p><strong class="text-comic-red">{{ $tr('挑战：') }}</strong>{{ $tr('每次移动后会随机出现新的数字') }}</p>
             </div>
           </div>
         </div>

@@ -1,11 +1,12 @@
 import { showToast } from './toast'
+import { i18n } from '../i18n'
 
 // 复制到剪贴板：优先使用 Clipboard API，不支持时降级到 execCommand
 export async function copyText(text: string): Promise<boolean> {
   try {
     if (navigator.clipboard && window.isSecureContext) {
       await navigator.clipboard.writeText(text)
-      showToast('复制成功！', 'success')
+      showToast(i18n.global.t('common.copied'), 'success')
       return true
     }
   } catch (e) {
@@ -23,10 +24,10 @@ export async function copyText(text: string): Promise<boolean> {
     ta.select()
     const ok = document.execCommand('copy')
     document.body.removeChild(ta)
-    showToast(ok ? '复制成功！' : '复制失败，请手动复制', ok ? 'success' : 'error')
+    showToast(ok ? i18n.global.t('common.copied') : i18n.global.t('common.copyFailed'), ok ? 'success' : 'error')
     return ok
   } catch (e) {
-    showToast('复制失败，请手动复制', 'error')
+    showToast(i18n.global.t('common.copyFailed'), 'error')
     return false
   }
 }

@@ -6,10 +6,10 @@
       <div class="absolute inset-0 comic-dots-pattern opacity-5 pointer-events-none"></div>
       <div class="relative z-10 space-y-4">
         <div class="flex items-center justify-between flex-wrap gap-2">
-          <label class="font-black text-comic-ink text-lg">🔓 原始文本</label>
+          <label class="font-black text-comic-ink text-lg">🔓 {{ $tr('原始文本') }}</label>
           <div class="flex gap-2">
-            <button class="comic-btn comic-btn-sm" @click="fillExample">填充示例</button>
-            <button class="comic-btn comic-btn-sm comic-btn-red" @click="copyText(content)">复制</button>
+            <button class="comic-btn comic-btn-sm" @click="fillExample">{{ $tr('填充示例') }}</button>
+            <button class="comic-btn comic-btn-sm comic-btn-red" @click="copyText(content)">{{ $tr('复制') }}</button>
           </div>
         </div>
         <textarea
@@ -17,25 +17,25 @@
           @input="encode"
           rows="7"
           class="comic-input w-full font-mono text-sm"
-          placeholder="输入明文，自动编码到下方…"
+          :placeholder="$tr('输入明文，自动编码到下方…')"
         ></textarea>
 
         <div class="flex flex-wrap gap-2">
-          <button class="comic-btn comic-btn-blue" @click="encode">▶ 编码</button>
-          <button class="comic-btn comic-btn-yellow" @click="decode">◀ 解码</button>
-          <button class="comic-btn comic-btn-red comic-btn-sm" @click="clearAll">🧹 清空</button>
+          <button class="comic-btn comic-btn-blue" @click="encode">▶ {{ $tr('编码') }}</button>
+          <button class="comic-btn comic-btn-yellow" @click="decode">◀ {{ $tr('解码') }}</button>
+          <button class="comic-btn comic-btn-red comic-btn-sm" @click="clearAll">🧹 {{ $tr('清空') }}</button>
         </div>
 
         <div class="flex items-center justify-between flex-wrap gap-2">
-          <label class="font-black text-comic-ink text-lg">🔒 Base64 结果</label>
-          <button class="comic-btn comic-btn-sm comic-btn-red" @click="copyText(result)">复制</button>
+          <label class="font-black text-comic-ink text-lg">🔒 {{ $tr('Base64 结果') }}</label>
+          <button class="comic-btn comic-btn-sm comic-btn-red" @click="copyText(result)">{{ $tr('复制') }}</button>
         </div>
         <textarea
           v-model="result"
           @input="decode"
           rows="7"
           class="comic-input w-full font-mono text-sm"
-          placeholder="输入/粘贴 Base64，自动解码到上方…"
+          :placeholder="$tr('输入/粘贴 Base64，自动解码到上方…')"
         ></textarea>
       </div>
     </div>

@@ -2,6 +2,7 @@
 import { ref, reactive, computed } from 'vue'
 import DetailHeader from '../../Layout/DetailHeader.vue'
 import ToolDetail from '../../Layout/ToolDetail.vue'
+import { translateLiteral } from '../../../i18n/literals'
 
 const N = 9
 const board = reactive<(number | null)[][]>(Array.from({ length: N }, () => Array(N).fill(null)))
@@ -75,7 +76,7 @@ function input(n: number) {
   const { r, c } = selected.value
   if (given[r][c]) return
   board[r][c] = n
-  if (isComplete()) setTimeout(() => alert('🎉 数独完成！'), 50)
+  if (isComplete()) setTimeout(() => alert(`🎉 ${translateLiteral('数独完成！')}`), 50)
 }
 
 function clearCell() {
@@ -103,10 +104,10 @@ newGame()
 
     <div class="comic-paper p-4 rounded-2xl flex flex-col items-center">
       <div class="flex gap-2 mb-3">
-        <button class="comic-btn comic-btn-sm" :class="{ 'comic-btn-active': difficulty === 'easy' }" @click="difficulty = 'easy'; newGame()">简单</button>
-        <button class="comic-btn comic-btn-sm" :class="{ 'comic-btn-active': difficulty === 'medium' }" @click="difficulty = 'medium'; newGame()">中等</button>
-        <button class="comic-btn comic-btn-sm" :class="{ 'comic-btn-active': difficulty === 'hard' }" @click="difficulty = 'hard'; newGame()">困难</button>
-        <button class="comic-btn comic-btn-sm comic-btn-green" @click="newGame">🔄 新局</button>
+        <button class="comic-btn comic-btn-sm" :class="{ 'comic-btn-active': difficulty === 'easy' }" @click="difficulty = 'easy'; newGame()">{{ $tr('简单') }}</button>
+        <button class="comic-btn comic-btn-sm" :class="{ 'comic-btn-active': difficulty === 'medium' }" @click="difficulty = 'medium'; newGame()">{{ $tr('中等') }}</button>
+        <button class="comic-btn comic-btn-sm" :class="{ 'comic-btn-active': difficulty === 'hard' }" @click="difficulty = 'hard'; newGame()">{{ $tr('困难') }}</button>
+        <button class="comic-btn comic-btn-sm comic-btn-green" @click="newGame">🔄 {{ $tr('新局') }}</button>
       </div>
 
       <div class="grid border-4 border-black" :style="{ gridTemplateColumns: `repeat(${N}, 40px)` }">
@@ -125,7 +126,7 @@ newGame()
       <div class="grid grid-cols-9 gap-1 mt-4">
         <button v-for="n in 9" :key="n" class="comic-btn comic-btn-sm w-9 h-9 p-0" @click="input(n)">{{ n }}</button>
       </div>
-      <button class="comic-btn comic-btn-sm comic-btn-red mt-3" @click="clearCell">⌫ 擦除</button>
+      <button class="comic-btn comic-btn-sm comic-btn-red mt-3" @click="clearCell">⌫ {{ $tr('擦除') }}</button>
     </div>
 
     <ToolDetail title="描述">

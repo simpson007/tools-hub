@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import DetailHeader from '../../Layout/DetailHeader.vue'
 import ToolDetail from '../../Layout/ToolDetail.vue'
+import { translateLiteral } from '../../../i18n/literals'
 
 type Fmt = 'image/png' | 'image/jpeg' | 'image/webp'
 const file = ref<File | null>(null)
@@ -46,7 +47,7 @@ async function convert() {
     ctx.drawImage(img, 0, 0)
     const ext = target.value.split('/')[1]
     const blob = await new Promise<Blob | null>((res) => canvas.toBlob(res, target.value, 0.92))
-    if (!blob) throw new Error('转换失败')
+    if (!blob) throw new Error(translateLiteral('转换失败'))
     outUrl.value = URL.createObjectURL(blob)
     ;(window as any).__dl = { url: outUrl.value, name: `converted.${ext}` }
   } catch (e) {
@@ -71,14 +72,14 @@ function download() {
     <DetailHeader title="图片格式转换" icon="🖼️" badge="图片" category="图片工具" />
 
     <div class="comic-paper p-4 rounded-2xl">
-      <label class="comic-label">选择图片</label>
+      <label class="comic-label">{{ $tr('选择图片') }}</label>
       <input type="file" accept="image/*" class="comic-input" @change="onPick" />
 
       <div v-if="src" class="mt-3">
         <img :src="src" class="max-h-40 rounded border-2 border-black mx-auto block" />
       </div>
 
-      <label class="comic-label mt-3">转换为</label>
+      <label class="comic-label mt-3">{{ $tr('转换为') }}</label>
       <div class="flex gap-2">
         <button class="comic-btn comic-btn-sm" :class="{ 'comic-btn-active': target === 'image/png' }" @click="target = 'image/png'">PNG</button>
         <button class="comic-btn comic-btn-sm" :class="{ 'comic-btn-active': target === 'image/jpeg' }" @click="target = 'image/jpeg'">JPG</button>
@@ -89,9 +90,9 @@ function download() {
 
       <div class="flex gap-3 mt-3">
         <button class="comic-btn comic-btn-sm" :disabled="!src || busy" @click="convert">
-          {{ busy ? '转换中…' : '🔄 开始转换' }}
+          {{ busy ? $tr('转换中…') : `🔄 ${$tr('开始转换')}` }}
         </button>
-        <button class="comic-btn comic-btn-sm comic-btn-green" v-if="outUrl" @click="download">💾 下载</button>
+        <button class="comic-btn comic-btn-sm comic-btn-green" v-if="outUrl" @click="download">💾 {{ $tr('下载') }}</button>
       </div>
 
       <div v-if="outUrl" class="mt-3">
