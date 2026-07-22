@@ -75,10 +75,14 @@ const education: ToolRow[] = [
 ]
 
 const image: ToolRow[] = [
-  ['pdf-to-image', 'PDF转图片'], ['qrcode-ref', '二维码生成'], ['qrcode-scan-ref', '二维码识别'],
+  // ['pdf-to-image', 'PDF转图片'], 
+  ['qrcode-ref', '二维码生成'], ['qrcode-scan-ref', '二维码识别'],
   ['text-to-image', '文本转图片'], ['image-cut', '图片分割'], ['image-base64-ref', '图片、Base64互转'],
-  ['image-compress-ref', '图片压缩'], ['skill-poster', '闲鱼技能海报生成器'], ['video-to-gif', '视频转GIF动图'],
-  ['id-photo', '证件照生成'], ['img-convert-ref', 'PNG/JPG格式互转'], ['image-watermark', '图片水印'],
+  ['image-compress-ref', '图片压缩'], 
+  // ['skill-poster', '闲鱼技能海报生成器'], 
+  // ['video-to-gif', '视频转GIF动图'],
+  // ['id-photo', '证件照生成'], 
+  ['img-convert-ref', 'PNG/JPG格式互转'], ['image-watermark', '图片水印'],
   ['old-photo-caption', '老照片加字'],
 ]
 
@@ -90,8 +94,9 @@ const fun: ToolRow[] = [
   ['snake-ref', '贪吃蛇'], ['memory-game', '记忆力翻牌'], ['tetris', '俄罗斯方块'], ['whack-a-mole', '打地鼠'],
   ['game-2048', '2048'], ['minesweeper', '扫雷'], ['number-puzzle', '三国华容道', '经典三国曹操逃出华容道解谜益智游戏。'], ['sudoku-ref', '数独游戏'],
   ['ai-gomoku', 'AI五子棋'], ['guess-number', '猜数字游戏'],
-  ['number-memory', '数字序号记忆'], ['temp-chat', '临时聊天室'],
-  ['flip-clock', '翻页时钟'], ['led-display', 'LED 显示屏'], ['confession-wall', '匿名告白墙'],
+  ['number-memory', '数字序号记忆'], 
+  // ['temp-chat', '临时聊天室'],
+  // ['flip-clock', '翻页时钟'], ['led-display', 'LED 显示屏'], ['confession-wall', '匿名告白墙'],
 ]
 
 const random: ToolRow[] = [
@@ -101,21 +106,30 @@ const random: ToolRow[] = [
 
 const other: ToolRow[] = [
   ['number-to-chinese', '数字转金额大写'], ['barrage', '手持弹幕'], ['palettes', '色板'],
-  ['color-picker', 'Color选择器'], ['company-compare', '公司对比'], ['minimum-wage', '最低工资标准查询'],
-  ['phone-directory', '号码一览'], ['video-parser', 'VIP视频解析'],
+  ['color-picker', 'Color选择器'], 
+  // ['company-compare', '公司对比'], 
+  ['minimum-wage', '最低工资标准查询'],
+  ['phone-directory', '号码一览'], 
+  // ['video-parser', 'VIP视频解析'],
 ]
 
 const ai: ToolRow[] = [
   ['ai-text-to-image', '在线文生图'], ['ai-hub', 'AI工具导航'], ['ai-variable-name', 'AI起变量名'],
   ['ai-name', 'AI起名'], ['ai-translate', 'AI翻译'], ['ai-essay', 'AI小学作文'],
   ['ai-motivation', 'AI每日励志鸡汤文'], ['ai-chat', 'AI对话'], ['ai-interview', 'AI面试'],
-  ['ai-prompt', 'AI提示词仓库'], ['ai-text-to-video', 'AI文生视频'],
+  ['ai-prompt', 'AI提示词仓库'], 
+  // ['ai-text-to-video', 'AI文生视频'],
 ]
 
 const content: ToolRow[] = [
-  ['password-manager', '在线密码管理'], ['todos', '待办事项'], ['resume', '简历管理'], ['notes', '笔记备忘录'],
-  ['qa-maker', 'QA问答页面制作'], ['weight-tracker', '体重记录'], ['bookmarks', '收藏夹/稍后读'],
-  ['letter-writer', '在线写信工具'], ['season-scenery', '四季景色'],
+  ['password-manager', '在线密码管理'], ['todos', '待办事项'], 
+  // ['resume', '简历管理'], 
+  ['notes', '笔记备忘录'],
+  ['qa-maker', 'QA问答页面制作'], 
+  // ['weight-tracker', '体重记录'], 
+  ['bookmarks', '收藏夹/稍后读'],
+  // ['letter-writer', '在线写信工具'], 
+  ['season-scenery', '四季景色'],
 ]
 
 const site: ToolRow[] = [['good-sites', '好物网站导航']]
