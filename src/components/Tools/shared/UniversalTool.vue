@@ -182,7 +182,7 @@
       </div>
     </section>
 
-    <ToolDetail>{{ t('universal.externalNote') }}</ToolDetail>
+    <ToolDetail>{{ toolTipNote }}</ToolDetail>
   </div>
 </template>
 
@@ -239,6 +239,20 @@ const recordKeys = ['password-manager','todos','resume','notes','qa-maker','weig
 const serviceKeys = ['postman','oss-manager','short-link','video-parser','ai-text-to-image','ai-hub','ai-variable-name','ai-name','ai-translate','ai-essay','ai-motivation','ai-chat','ai-interview','ai-prompt','ai-text-to-video','good-sites']
 
 const mode = computed(() => referenceKeys.includes(key.value) ? 'reference' : randomKeys.includes(key.value) ? 'random' : timerKeys.includes(key.value) ? 'timer' : chartKeys.includes(key.value) ? 'chart' : mediaKeys.includes(key.value) ? 'media' : gameKeys.includes(key.value) ? 'game' : recordKeys.includes(key.value) ? 'records' : serviceKeys.includes(key.value) ? 'service' : 'text')
+
+const toolTipNote = computed(() => {
+  if (mode.value === 'game') {
+    return locale.value === 'en-US'
+      ? 'Game is ready! Enjoy locally right away without configuring any API endpoints.'
+      : '游戏已就绪！纯本地娱乐游戏，无需配置任何接口，直接在上方开启挑战吧！'
+  }
+  if (['random', 'timer', 'reference'].includes(mode.value)) {
+    return locale.value === 'en-US'
+      ? 'Tool is ready! Configure options above to generate or process immediately.'
+      : '工具已全速就绪！直接在上方选择参数或输入内容即可即时处理。'
+  }
+  return t('universal.externalNote')
+})
 
 const references: Record<string, { name: string; value: string; note: string }[]> = {
   'http-status': [[200,'OK','请求成功'],[201,'Created','资源已创建'],[204,'No Content','成功且无响应正文'],[301,'Moved Permanently','永久重定向'],[302,'Found','临时重定向'],[400,'Bad Request','请求参数错误'],[401,'Unauthorized','需要身份验证'],[403,'Forbidden','拒绝访问'],[404,'Not Found','资源不存在'],[429,'Too Many Requests','请求频率过高'],[500,'Server Error','服务器内部错误'],[502,'Bad Gateway','上游服务异常'],[503,'Unavailable','服务暂不可用']].map(x => ({name:String(x[0]),value:String(x[1]),note:String(x[2])})),

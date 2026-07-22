@@ -89,8 +89,8 @@ const chart: ToolRow[] = [
 const fun: ToolRow[] = [
   ['snake-ref', '贪吃蛇'], ['memory-game', '记忆力翻牌'], ['tetris', '俄罗斯方块'], ['whack-a-mole', '打地鼠'],
   ['game-2048', '2048'], ['minesweeper', '扫雷'], ['number-puzzle', '三国华容道', '经典三国曹操逃出华容道解谜益智游戏。'], ['sudoku-ref', '数独游戏'],
-  ['ai-gomoku', 'AI五子棋'], ['gomoku-online', '双人对战五子棋'], ['guess-number', '猜数字游戏'],
-  ['number-memory', '数字序号记忆'], ['hundred-billion', '假如你有100亿'], ['temp-chat', '临时聊天室'],
+  ['ai-gomoku', 'AI五子棋'], ['guess-number', '猜数字游戏'],
+  ['number-memory', '数字序号记忆'], ['temp-chat', '临时聊天室'],
   ['flip-clock', '翻页时钟'], ['led-display', 'LED 显示屏'], ['confession-wall', '匿名告白墙'],
 ]
 
