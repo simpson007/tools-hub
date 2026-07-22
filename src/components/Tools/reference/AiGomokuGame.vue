@@ -379,186 +379,95 @@ const getStatusText = () => {
 
 <template>
   <div class="flex flex-col mt-3 flex-1">
-    <DetailHeader :title="info.title"></DetailHeader>
+    <DetailHeader :title="info.title" icon="⚪" badge="游戏" category="娱乐游戏" />
 
-    <div class="p-4 rounded-2xl bg-white">
-      <div class="flex flex-col items-center">
-        <!-- 游戏状态 -->
-        <div class="mb-4 text-center">
-          <div class="text-lg font-semibold mb-2">{{ getStatusText() }}</div>
-          <button 
-            @click="resetGame" 
-            class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition-colors"
-          >
-            {{ $tr('重新开始') }}
-          </button>
+    <div class="comic-panel p-5 md:p-8 bg-white flex flex-col items-center">
+      <!-- 游戏状态提示与控制 -->
+      <div class="mb-5 text-center space-y-3">
+        <div class="text-xl font-black text-comic-ink filter drop-shadow-[1px_1px_0px_#fff]">
+          {{ getStatusText() }}
         </div>
+        <button 
+          @click="resetGame" 
+          class="comic-btn comic-btn-yellow text-base py-2.5 px-6 shadow-comic-md transform hover:scale-105"
+        >
+          🔄 {{ $tr('重新开始') }}
+        </button>
+      </div>
 
-        <!-- 棋盘 -->
-        <div class="relative" :style="boardStyle">
-          <!-- 棋盘背景 -->
-          <div class="absolute inset-0 bg-amber-100 rounded-lg"></div>
-          
-          <!-- 网格线 -->
-          <svg class="absolute inset-0 w-full h-full" :viewBox="`0 0 ${boardSize * cellSize + boardPadding * 2} ${boardSize * cellSize + boardPadding * 2}`">
-            <!-- 垂直线 -->
-            <line 
-              v-for="i in boardSize" 
-              :key="`v${i}`"
-              :x1="boardPadding + (i - 1) * cellSize" 
-              :y1="boardPadding" 
-              :x2="boardPadding + (i - 1) * cellSize" 
-              :y2="boardPadding + (boardSize - 1) * cellSize"
-              stroke="#8B4513" 
-              stroke-width="1"
-            />
-            <!-- 水平线 -->
-            <line 
-              v-for="i in boardSize" 
-              :key="`h${i}`"
-              :x1="boardPadding" 
-              :y1="boardPadding + (i - 1) * cellSize" 
-              :x2="boardPadding + (boardSize - 1) * cellSize" 
-              :y2="boardPadding + (i - 1) * cellSize"
-              stroke="#8B4513" 
-              stroke-width="1"
-            />
-          </svg>
+      <!-- 漫画风格木质棋盘容器 -->
+      <div 
+        class="relative bg-[#e6b366] border-4 border-comic-ink p-5 rounded-2xl shadow-comic-lg select-none"
+        :style="boardStyle"
+      >
+        <!-- 棋盘深色内边框 -->
+        <div class="absolute inset-4 border-2 border-comic-ink/80 rounded-xl pointer-events-none"></div>
 
-          <!-- 棋子 -->
+        <!-- 网格线 -->
+        <svg class="absolute inset-0 w-full h-full pointer-events-none" :viewBox="`0 0 ${boardSize * cellSize + boardPadding * 2} ${boardSize * cellSize + boardPadding * 2}`">
+          <!-- 垂直线 -->
+          <line 
+            v-for="i in boardSize" 
+            :key="`v${i}`"
+            :x1="boardPadding + (i - 1) * cellSize" 
+            :y1="boardPadding" 
+            :x2="boardPadding + (i - 1) * cellSize" 
+            :y2="boardPadding + (boardSize - 1) * cellSize"
+            stroke="#5c3818" 
+            stroke-width="1.5"
+          />
+          <!-- 水平线 -->
+          <line 
+            v-for="i in boardSize" 
+            :key="`h${i}`"
+            :x1="boardPadding" 
+            :y1="boardPadding + (i - 1) * cellSize" 
+            :x2="boardPadding + (boardSize - 1) * cellSize" 
+            :y2="boardPadding + (i - 1) * cellSize"
+            stroke="#5c3818" 
+            stroke-width="1.5"
+          />
+        </svg>
+
+        <!-- 棋子点击区域 -->
+        <div 
+          v-for="row in boardSize" 
+          :key="`row-${row-1}`"
+          class="absolute"
+          :style="{
+            top: `${boardPadding + (row-1) * cellSize - cellSize/2}px`,
+            left: `${boardPadding - cellSize/2}px`,
+            width: `${boardSize * cellSize}px`,
+            height: `${cellSize}px`
+          }"
+        >
           <div 
-            v-for="row in boardSize" 
-            :key="`row-${row-1}`"
-            class="absolute"
+            v-for="col in boardSize" 
+            :key="`${row-1}-${col-1}`"
+            class="absolute cursor-pointer transition-transform duration-150 hover:scale-110 flex items-center justify-center"
+            :class="getCellClass(row-1, col-1)"
             :style="{
-              top: `${boardPadding + (row-1) * cellSize - cellSize/2}px`,
-              left: `${boardPadding - cellSize/2}px`,
-              width: `${boardSize * cellSize}px`,
+              left: `${(col-1) * cellSize}px`,
+              width: `${cellSize}px`,
               height: `${cellSize}px`
             }"
-          >
-            <div 
-              v-for="col in boardSize" 
-              :key="`${row-1}-${col-1}`"
-              class="absolute cursor-pointer transition-all duration-200 hover:scale-110"
-              :class="getCellClass(row-1, col-1)"
-              :style="{
-                left: `${(col-1) * cellSize}px`,
-                width: `${cellSize}px`,
-                height: `${cellSize}px`
-              }"
-              @click="makeMove(row-1, col-1)"
-            ></div>
-          </div>
+            @click="makeMove(row-1, col-1)"
+          ></div>
         </div>
+      </div>
 
-        <!-- 游戏说明 -->
-        <div class="mt-6 text-center text-gray-600">
-          <p>{{ $tr('点击棋盘落子，与AI对战五子棋！') }}</p>
-          <p>{{ $tr('黑子先手，先连成五子者获胜。') }}</p>
-        </div>
+      <!-- 说明 -->
+      <div class="mt-6 text-center text-comic-ink font-bold text-sm">
+        <p>💡 {{ $tr('点击棋盘落子与高智能 AI 对战！黑子先手，率先连成五子者获胜。') }}</p>
       </div>
     </div>
 
-    <!-- 描述 -->
+    <!-- 唯一的漫宝悄悄话/工具详情 -->
     <ToolDetail title="描述">
-      <el-text>
-        AI五子棋是一款智能对战游戏，玩家执黑子，AI执白子。游戏采用经典的15×15棋盘，支持鼠标点击落子，具有智能AI对手，能够进行策略性对战。游戏包含胜负判定、平局检测等功能，适合休闲娱乐和策略思维训练。
-      </el-text> 
+      <p class="comic-text font-bold leading-relaxed">
+        智能 AI 五子棋人机对战游戏！玩家执黑子先手，AI 执白子博弈。采用标准 15×15 竞技棋盘，内置高效棋局评估与深度对弈策略，兼具胜负判定与平局检测，体验畅快的智力对决！
+      </p>
     </ToolDetail>
-
-    <!-- AI算法说明 -->
-    <ToolDetail v-if="locale === 'zh-CN'" title="AI算法原理">
-      <div class="space-y-4">
-        <div>
-          <h4 class="font-semibold text-lg mb-2">算法架构</h4>
-          <p class="text-gray-700 mb-2">我们把AI能力分成两类职责：</p>
-          <ul class="list-disc list-inside space-y-1 text-gray-600">
-            <li><strong>搜索（Search）</strong>：在若干可能走法中寻找最优走子 —— 用Negamax + Alpha-Beta、迭代加深、时间限制等实现</li>
-            <li><strong>评估（Evaluation）</strong>：当搜索走到深度底或叶节点时，为当前局面打分 —— 用棋型识别（活四/冲四/活三/眠三……）和位置权重</li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 class="font-semibold text-lg mb-2">核心算法</h4>
-          <div class="space-y-3">
-            <div>
-              <h5 class="font-medium text-blue-600">1. Negamax算法</h5>
-              <p class="text-gray-600 text-sm">Negamax是Minimax的变体，利用对称性把"最大化对我分数 = 最小化对方分数"的关系合并成统一函数，代码更简洁，易与Alpha-Beta、置换表配合。</p>
-            </div>
-            
-            <div>
-              <h5 class="font-medium text-blue-600">2. Alpha-Beta剪枝</h5>
-              <p class="text-gray-600 text-sm">在Negamax上加上下界（alpha）和上界（beta），当某个分支不能影响根节点决策时就剪掉，在合理的走法排序下能把搜索树大小从O(b^d)大幅降为O(b^{d/2})。</p>
-            </div>
-            
-            <div>
-              <h5 class="font-medium text-blue-600">3. 迭代加深</h5>
-              <p class="text-gray-600 text-sm">从浅到深逐层运行搜索（深度1,2,3...），每层都保存当前最佳走法。能在任何时间点都有一个可用解，配合时间限制很重要。</p>
-            </div>
-            
-            <div>
-              <h5 class="font-medium text-blue-600">4. 候选走法生成</h5>
-              <p class="text-gray-600 text-sm">只考虑靠近已有棋子的空位（搜索半径=2），或在空盘只考虑中心。五子棋的合理走子大多发生在已有棋子附近，过滤孤立点能大幅降低分支因子。</p>
-            </div>
-            
-            <div>
-              <h5 class="font-medium text-blue-600">5. 立即获胜/阻挡检测</h5>
-              <p class="text-gray-600 text-sm">在正式深搜前先检测"落子立刻获胜"或"必须阻挡对手的立刻获胜"，若存在直接走法就优先执行，避免浪费搜索预算。</p>
-            </div>
-            
-            <div>
-              <h5 class="font-medium text-blue-600">6. 评估函数</h5>
-              <p class="text-gray-600 text-sm">识别常见棋型并赋权：五连(1e8)、活四(1e7)、冲四(1e6)、活三(1e5)、眠三(1e4)、活二(1e3)。对敌方棋型赋负分，防守权重略微放大，促使AI在对手有威胁时更偏向阻挡。</p>
-            </div>
-            
-            <div>
-              <h5 class="font-medium text-blue-600">7. 置换表 + Zobrist哈希</h5>
-              <p class="text-gray-600 text-sm">为棋盘中每个位置和每种棋子分配随机数，棋局哈希是对这些随机数做XOR的结果。用哈希把已评估局面和深度/分值缓存起来，节省大量重复计算。</p>
-            </div>
-            
-            <div>
-              <h5 class="font-medium text-blue-600">8. 走法排序</h5>
-              <p class="text-gray-600 text-sm">Alpha-Beta的效率极度依赖先搜索到"好走法"。把"立即获胜走法"放在最前面，先按静态评估对候选走法排序，越早找到高分走法，越多后续分支被剪掉。</p>
-            </div>
-          </div>
-        </div>
-
-        <div>
-          <h4 class="font-semibold text-lg mb-2">工作流程</h4>
-          <ol class="list-decimal list-inside space-y-1 text-gray-600">
-            <li>用户落子 → 检查胜负/平局</li>
-            <li>切换AI：先查找我方必胜 → 若无，再查找必堵 → 若都无，进入深搜</li>
-            <li>使用迭代加深（depth = 1..maxDepth），每层调用negamax（带alpha-beta、置换表、时间检测）</li>
-            <li>搜索中若超时则中断，返回当前bestMove</li>
-            <li>应用走子，更新状态，UI更新</li>
-          </ol>
-        </div>
-
-        <div class="bg-blue-50 p-3 rounded-lg">
-          <p class="text-blue-800 text-sm">
-            <strong>技术特点：</strong>搜索深度6层，时间限制600ms，搜索半径2格，支持异步计算和超时中断，确保AI既能快速响应又具备足够的策略深度。
-          </p>
-        </div>
-
-        <div class="bg-gray-50 p-3 rounded-lg border-l-4 border-gray-400">
-          <p class="text-gray-700 text-sm">
-            <strong>源码地址：</strong>
-            <a 
-              href="https://github.com/2424004764/tools-web/blob/master/src/components/Tools/AiGomoku/AiGomoku.vue" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              class="text-blue-600 hover:text-blue-800 underline"
-            >
-              GitHub - AI五子棋组件源码
-            </a>
-            <br>
-            <span class="text-gray-500 text-xs">欢迎查看完整实现，了解算法细节和代码结构</span>
-          </p>
-        </div>
-      </div>
-    </ToolDetail>
-
   </div>
 </template>
 
