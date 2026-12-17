@@ -5,12 +5,12 @@ import { createHash } from 'node:crypto'
 import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, statSync, unlinkSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 
-const PROJECT_ROOT = '/Users/yushenjian/Desktop/Projects/yusj-Project/tools-hub'
-const API_PROJECT = '/Users/yushenjian/Desktop/Projects/yusj-Project/chatgpt2api'
-const OUTPUT_ROOT = '/Users/yushenjian/Desktop/Projects/yusj-Project/tools-web-master/image'
+const PROJECT_ROOT = process.env.PROJECT_ROOT || process.cwd()
+const API_PROJECT = process.env.IMAGE_API_PROJECT || ''
+const OUTPUT_ROOT = process.env.ICON_OUTPUT_ROOT || join(PROJECT_ROOT, 'public/icons')
 const PROMPT_FILE = join(PROJECT_ROOT, 'docs/中文文生图提示词-工具图标.md')
-const API_URL = 'http://localhost:3000/v1/images/generations'
-const CHROMA_HELPER = '/Users/yushenjian/.codex/skills/.system/imagegen/scripts/remove_chroma_key.py'
+const API_URL = process.env.IMAGE_API_URL || 'http://localhost:3000/v1/images/generations'
+const CHROMA_HELPER = process.env.CHROMA_HELPER || ''
 
 const argv = process.argv.slice(2)
 const valueAfter = name => {
