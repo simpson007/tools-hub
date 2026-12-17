@@ -1,5 +1,7 @@
 # tools-hub
 
+**简体中文** | [English](./README.en.md)
+
 > A privacy-first, client-side developer & productivity toolbox built with Vue 3, TypeScript, Vite, Pinia, Element Plus, Tailwind CSS, and Vue I18n — featuring 12 tool categories with lazy-loaded dedicated modules.
 
 纯前端本地运行的开发者与效率工具箱（数据不上传服务端），基于 **Vue 3 + TypeScript + Vite + Pinia + Element Plus + Tailwind CSS** 构建。采用**配置驱动 + 组件按需懒加载**架构，将开发编码、文本处理、图片处理、数据转换、生活效率与互动小游戏统一收纳在 12 个分类下。
