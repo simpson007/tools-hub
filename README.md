@@ -1,6 +1,6 @@
 # tools-hub
 
-**简体中文** | [English](./README.en.md)
+**简体中文** | [English](./README.en.md) | [在线演示](https://tools.justvibe.cloud/)
 
 > A privacy-first, client-side developer & productivity toolbox built with Vue 3, TypeScript, Vite, Pinia, Element Plus, Tailwind CSS, and Vue I18n — featuring 12 tool categories with lazy-loaded dedicated modules.
 

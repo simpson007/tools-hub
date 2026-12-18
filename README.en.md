@@ -1,6 +1,6 @@
 # tools-hub
 
-[简体中文](./README.md) | **English**
+[简体中文](./README.md) | **English** | [Live Demo](https://tools.justvibe.cloud/)
 
 A privacy-first, 100% client-side developer and productivity toolbox built with **Vue 3, TypeScript, Vite, Pinia, Element Plus, and Tailwind CSS** (all processing runs locally in the browser without uploading user data). It uses a **configuration-driven registry with dynamic lazy-loaded modules** spanning 12 utility categories.
 
